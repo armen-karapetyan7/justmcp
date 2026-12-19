@@ -1,0 +1,98 @@
+{
+  "name": "Claudexor",
+  "name_zh": "Claudexor",
+  "repo": "https://github.com/razzant/claudexor",
+  "summary_en": "Run Codex, Claude Code, Cursor, and other coding harnesses through one local MCP control plane.",
+  "summary_zh": "通过一个本地 MCP 控制面，运行 Codex、Claude Code、Cursor 等编程工具。",
+  "description_en": "The README installs the CLI with npm install -g claudexor and starts a local daemon. Other tools drive it over MCP with claudexor mcp serve. Named MCP tools include claudexor_ask, claudexor_plan, claudexor_run, claudexor_best_of, claudexor_run_status, and claudexor_run_result. A read-only ask can resume a vendor session. A write turn lands as a patch or a file manifest. Best-of-N races compare harnesses. Cost and quota are reported as typed facts, and an unknown cost is not treated as zero. JustMCP has not run this server.",
+  "description_zh": "README 用 npm install -g claudexor 安装 CLI，并启动本地 daemon。其他工具通过 claudexor mcp serve 用 MCP 驱动它。点名的 MCP 工具包括 claudexor_ask、claudexor_plan、claudexor_run、claudexor_best_of、claudexor_run_status 和 claudexor_run_result。只读提问可以续上厂商自己的会话。写入回合会落成补丁或文件清单。Best-of-N 会比较不同工具。费用和额度作为带类型的事实报告，未知费用不会被当成零。本目录没有运行过这个服务器。",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "ask a coding harness",
+    "run a coding task",
+    "compare harness results"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "claudexor",
+    "command": "claudexor",
+    "args": [
+      "mcp",
+      "serve"
+    ]
+  },
+  "tools": [
+    {
+      "name": "claudexor_ask",
+      "description": "Ask a read-only question and resume the vendor session."
+    },
+    {
+      "name": "claudexor_plan",
+      "description": "Plan a coding task without applying the write."
+    },
+    {
+      "name": "claudexor_run",
+      "description": "Run a write turn and return an inspectable patch or file manifest."
+    },
+    {
+      "name": "claudexor_best_of",
+      "description": "Race harnesses and keep the reviewed result."
+    },
+    {
+      "name": "claudexor_run_status",
+      "description": "Read the status of a run."
+    },
+    {
+      "name": "claudexor_run_result",
+      "description": "Read the result of a finished run."
+    }
+  ],
+  "example_prompts": [
+    "Ask Claudexor to explain this failing test without editing files.",
+    "Run a write turn that fixes the failing test and return the patch.",
+    "Race two harnesses on the same task and show the review."
+  ],
+  "example_prompts_zh": [
+    "让 Claudexor 解释这个失败的测试，先不要改文件。",
+    "跑一次写入，修好这个失败的测试，并返回补丁。",
+    "让两个工具跑同一个任务，并给出评审结果。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The local daemon must be running. The MCP server talks to that daemon.",
+    "The README says Windows is not currently supported for some host installs.",
+    "A harness still spends the vendor account the user already pays for."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "本地 daemon 必须在运行。MCP 服务器与该 daemon 通信。",
+    "README 说部分宿主安装目前不支持 Windows。",
+    "底层工具仍会使用用户已经在付费的厂商账户。"
+  ],
+  "faq": [
+    {
+      "q": "How do I install it?",
+      "a": "npm install -g claudexor, start the daemon, then point the client at claudexor mcp serve.",
+      "q_zh": "怎么安装？",
+      "a_zh": "npm install -g claudexor，启动 daemon，再让客户端运行 claudexor mcp serve。"
+    },
+    {
+      "q": "What does a write turn return?",
+      "a": "An inspectable patch or a complete file manifest, not only a chat reply.",
+      "q_zh": "写入回合返回什么？",
+      "a_zh": "可检查的补丁或完整文件清单，而不只是一段聊天回复。"
+    },
+    {
+      "q": "Does unknown cost count as zero?",
+      "a": "No. The README says unknown cost is never reported as zero.",
+      "q_zh": "未知费用会记成零吗？",
+      "a_zh": "不会。README 说未知费用从来不会被报成零。"
+    }
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/razzant/claudexor",
+  "status": "active",
+  "added": "2026-12-19"
+}

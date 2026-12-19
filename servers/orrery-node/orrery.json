@@ -1,0 +1,124 @@
+{
+  "name": "Orrery",
+  "name_zh": "Orrery",
+  "repo": "https://github.com/orrery-node/orrery",
+  "summary_en": "Ask peer-to-peer model nodes over MCP, with quotes, spend, and private enclave answers.",
+  "summary_zh": "通过 MCP 向点对点模型节点提问，并查看报价、花费和 enclave 私密回答。",
+  "description_en": "The README starts a local router, then serves MCP on stdio with npx -y orrery-node mcp. Twelve tools are named: ask, agent, embed, rerank, image, book, quote, models, status, spend, sealed, and peers. Requests are paid on Solana from the local wallet. A private request goes only to a verified enclave. The router must be running before the MCP tools can answer. JustMCP has not run this server.",
+  "description_zh": "README 先启动本地 router，再用 npx -y orrery-node mcp 在 stdio 上提供 MCP。点名了十二个工具：ask、agent、embed、rerank、image、book、quote、models、status、spend、sealed 和 peers。请求由本地钱包在 Solana 上付款。私密请求只发给已验证的 enclave。MCP 工具要等 router 运行后才能回答。本目录没有运行过这个服务器。",
+  "categories": [
+    "developer-tools",
+    "finance-crypto"
+  ],
+  "tasks": [
+    "ask a peer model",
+    "quote a model request",
+    "read spend and sealed answers"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "orrery-node",
+    "command": "npx",
+    "args": [
+      "-y",
+      "orrery-node",
+      "mcp"
+    ]
+  },
+  "tools": [
+    {
+      "name": "ask",
+      "description": "Send a prompt to a model on the peer network."
+    },
+    {
+      "name": "agent",
+      "description": "Run a multi-step job. private true keeps the job on a verified enclave."
+    },
+    {
+      "name": "quote",
+      "description": "Price a request before paying."
+    },
+    {
+      "name": "models",
+      "description": "List models the router can reach, including holder and weight notes."
+    },
+    {
+      "name": "status",
+      "description": "Read router status, including keep-place and refused private requests."
+    },
+    {
+      "name": "spend",
+      "description": "Read what requests cost."
+    },
+    {
+      "name": "sealed",
+      "description": "List private answers and the enclave that served them."
+    },
+    {
+      "name": "peers",
+      "description": "List peer routers and relays."
+    },
+    {
+      "name": "embed",
+      "description": "Request an embedding from the network."
+    },
+    {
+      "name": "rerank",
+      "description": "Rerank documents against a query."
+    },
+    {
+      "name": "image",
+      "description": "Request an image from the network."
+    },
+    {
+      "name": "book",
+      "description": "Book capacity before a request."
+    }
+  ],
+  "example_prompts": [
+    "Quote a short prompt on llama-3.3-70b before sending it.",
+    "Ask the network for a one-paragraph answer and show the spend.",
+    "List sealed answers from the last private job."
+  ],
+  "example_prompts_zh": [
+    "在发送前给 llama-3.3-70b 上的一句短提示报价。",
+    "向网络要一段回答，并显示花费。",
+    "列出上一次私密任务的密封回答。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The local router and a funded wallet are required. The MCP process talks to that router.",
+    "A request no node answered can still appear in spend as paid nothing.",
+    "Private requests are refused when no verified enclave can take the model."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "需要本地 router 和有余额的钱包。MCP 进程与该 router 通信。",
+    "没有节点回答的请求仍可能出现在花费记录里，并记为未付款。",
+    "如果没有已验证的 enclave 能承接该模型，私密请求会被拒绝。"
+  ],
+  "faq": [
+    {
+      "q": "How does a client start it?",
+      "a": "Start the router, then run npx -y orrery-node mcp. Claude Code can add it with claude mcp add orrery -- npx -y orrery-node mcp.",
+      "q_zh": "客户端怎么启动？",
+      "a_zh": "先启动 router，再运行 npx -y orrery-node mcp。Claude Code 可以用 claude mcp add orrery -- npx -y orrery-node mcp 添加。"
+    },
+    {
+      "q": "How is a request paid?",
+      "a": "The local wallet pays the node on Solana. The README says the program takes no cut.",
+      "q_zh": "请求怎么付款？",
+      "a_zh": "本地钱包在 Solana 上付给节点。README 说程序本身不抽成。"
+    },
+    {
+      "q": "What does private mean?",
+      "a": "The prompt is sealed to an enclave the router verified. The sealed tool lists those answers.",
+      "q_zh": "private 是什么意思？",
+      "a_zh": "提示被密封后只发给 router 已验证的 enclave。sealed 工具列出这些回答。"
+    }
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/orrery-node/orrery",
+  "status": "active",
+  "added": "2026-12-19"
+}

@@ -1,0 +1,103 @@
+{
+  "name": "mcp-brasil",
+  "name_zh": "mcp-brasil",
+  "repo": "https://github.com/Mcp-Brasil/mcp-brasil",
+  "summary_en": "Query Brazilian public data on the economy, Congress, courts, elections, and health.",
+  "summary_zh": "查询巴西公开数据，覆盖经济、国会、法院、选举和卫生。",
+  "description_en": "The README starts the server with uvx --from mcp-brasil python -m mcp_brasil.server. Most sources need no key. Optional keys named in the README are TRANSPARENCIA_API_KEY, DATAJUD_API_KEY, and META_ACCESS_TOKEN. planejar_consulta builds a plan across sources. executar_lote runs queries in parallel. Feature names in the README include bacen, ibge, camara, senado, transparencia, datajud, and tse. The project says it is not an official government service. JustMCP has not run this server.",
+  "description_zh": "README 用 uvx --from mcp-brasil python -m mcp_brasil.server 启动服务器。多数来源不需要密钥。README 点名的可选密钥是 TRANSPARENCIA_API_KEY、DATAJUD_API_KEY 和 META_ACCESS_TOKEN。planejar_consulta 会跨来源做查询计划。executar_lote 并行执行查询。README 的功能名包括 bacen、ibge、camara、senado、transparencia、datajud 和 tse。项目说明它不是政府官方服务。本目录没有运行过这个服务器。",
+  "categories": [
+    "research-knowledge",
+    "databases-analytics"
+  ],
+  "tasks": [
+    "query Brazilian public data",
+    "look up a bill or court case",
+    "compare official statistics"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "mcp-brasil",
+    "command": "uvx",
+    "args": [
+      "--from",
+      "mcp-brasil",
+      "python",
+      "-m",
+      "mcp_brasil.server"
+    ],
+    "env": [
+      {
+        "name": "TRANSPARENCIA_API_KEY",
+        "secret": true,
+        "description": "Optional key for the transparency source. Other sources still work without it."
+      },
+      {
+        "name": "DATAJUD_API_KEY",
+        "secret": true,
+        "description": "Optional key for DataJud court data."
+      },
+      {
+        "name": "META_ACCESS_TOKEN",
+        "secret": true,
+        "description": "Optional token named in the README for the Meta source."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "planejar_consulta",
+      "description": "Build an execution plan that combines more than one public source."
+    },
+    {
+      "name": "executar_lote",
+      "description": "Run several queries in parallel in one call."
+    }
+  ],
+  "example_prompts": [
+    "Quais projetos de lei sobre inteligência artificial tramitaram na Câmara em 2024? Quem foram os autores?",
+    "Qual a tendência da taxa Selic nos últimos 12 meses? Compare com a inflação (IPCA) no mesmo período.",
+    "Quais os 10 maiores contratos do governo federal em 2024? Quem são os fornecedores?"
+  ],
+  "example_prompts_zh": [
+    "2024 年众议院有哪些关于人工智能的法案？作者是谁？",
+    "过去 12 个月 Selic 利率怎么走？并和同期 IPCA 通胀比较。",
+    "2024 年联邦政府最大的 10 份合同是哪些？供应商是谁？"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README says this is not an official Brazilian government service.",
+    "Each data source keeps its own license. The MIT license covers the code.",
+    "A few sources need a free key. Most sources work without one."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "README 说这不是巴西政府的官方服务。",
+    "每个数据来源有自己的许可。MIT 许可只覆盖代码。",
+    "少数来源需要免费密钥。多数来源不需要。"
+  ],
+  "faq": [
+    {
+      "q": "How do I start it?",
+      "a": "uvx --from mcp-brasil python -m mcp_brasil.server. The README also shows pip install mcp-brasil.",
+      "q_zh": "怎么启动？",
+      "a_zh": "uvx --from mcp-brasil python -m mcp_brasil.server。README 也写了 pip install mcp-brasil。"
+    },
+    {
+      "q": "Do I need API keys?",
+      "a": "Most sources need none. The README names optional keys for transparency, DataJud, and Meta.",
+      "q_zh": "需要 API 密钥吗？",
+      "a_zh": "多数来源不需要。README 为透明、DataJud 和 Meta 点名了可选密钥。"
+    },
+    {
+      "q": "Is this a government service?",
+      "a": "No. The README says the project is independent and is not an official service of the Brazilian government.",
+      "q_zh": "这是政府服务吗？",
+      "a_zh": "不是。README 说这个项目是独立的，不是巴西政府的官方服务。"
+    }
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/Mcp-Brasil/mcp-brasil",
+  "status": "active",
+  "added": "2026-12-19"
+}

@@ -2,24 +2,81 @@
   "name": "World Monitor",
   "name_zh": "World Monitor",
   "repo": "https://github.com/koala73/worldmonitor",
-  "summary_en": "Read geopolitics, shipping, and market snapshots from the World Monitor remote MCP.",
-  "summary_zh": "从 World Monitor 的远程 MCP 读取地缘、航运和行情快照。",
-  "description_en": "The README lists a Streamable HTTP MCP on worldmonitor.app. tools/list is public. tools/call needs OAuth or an X-WorldMonitor-Key header. The repository license is AGPL-3.0. JustMCP has not run this server.",
-  "description_zh": "README 列出 worldmonitor.app 上的 Streamable HTTP MCP。tools/list 公开。tools/call 需要 OAuth 或 X-WorldMonitor-Key 请求头。仓库许可证是 AGPL-3.0。本目录没有运行过这个服务器。",
+  "summary_en": "Read World Monitor risk, shipping, and source snapshots through its remote MCP endpoint.",
+  "summary_zh": "通过 World Monitor 的远程 MCP 端点读取风险、航运和来源快照。",
+  "description_en": "The README lists a Streamable HTTP MCP on worldmonitor.app. tools/list is public. tools/call needs OAuth or an X-WorldMonitor-Key header. get_sources needs no account. A free account includes a daily cached-data allowance; Pro raises that and adds live-data tools. The CLI command npx worldmonitor tools lists MCP tools without a key. The repository license is AGPL-3.0. JustMCP has not run this server.",
+  "description_zh": "README 列出 worldmonitor.app 上的 Streamable HTTP MCP。tools/list 公开。tools/call 需要 OAuth 或 X-WorldMonitor-Key 请求头。get_sources 不需要账户。免费账户有每日缓存数据额度；Pro 提高额度并加入实时数据工具。命令 npx worldmonitor tools 可以在没有密钥时列出 MCP 工具。仓库许可证是 AGPL-3.0。本目录没有运行过这个服务器。",
   "categories": [
     "research-knowledge"
   ],
   "tasks": [
     "read a country risk snapshot",
-    "check a shipping chokepoint"
+    "check a shipping chokepoint",
+    "list monitor sources"
   ],
   "transport": "streamable-http",
   "install": {
-    "url": "https://worldmonitor.app/mcp"
+    "npm": "worldmonitor",
+    "url": "https://worldmonitor.app/mcp",
+    "env": [
+      {
+        "name": "X_WORLDMONITOR_KEY",
+        "secret": true,
+        "description": "API key sent as the X-WorldMonitor-Key header when the client is not using OAuth. The README writes the header name with hyphens."
+      }
+    ]
   },
+  "tools": [
+    {
+      "name": "get_sources",
+      "description": "List sources. The README says this call needs no account.",
+      "description_zh": "列出来源。README 说这次调用不需要账户。"
+    }
+  ],
+  "example_prompts": [
+    "List the World Monitor sources.",
+    "Read the current risk snapshot for one country code.",
+    "Check a shipping chokepoint and say whether the data is cached or live."
+  ],
+  "example_prompts_zh": [
+    "列出 World Monitor 的来源。",
+    "读取一个国家代码的当前风险快照。",
+    "查看一个航运咽喉点，并说明数据是缓存还是实时。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "tools/call needs OAuth or an API key. get_sources is the call the README says needs no account.",
+    "A free account has a daily cached-data cap. Live-data tools are on the Pro plan.",
+    "The repository license is AGPL-3.0."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "tools/call 需要 OAuth 或 API 密钥。README 说 get_sources 不需要账户。",
+    "免费账户有每日缓存数据上限。实时数据工具在 Pro 方案里。",
+    "仓库许可证是 AGPL-3.0。"
+  ],
+  "faq": [
+    {
+      "q": "Can I list tools without a key?",
+      "a": "Yes. The README says tools/list is public, and npx worldmonitor tools lists MCP tools with no key.",
+      "q_zh": "没有密钥能列出工具吗？",
+      "a_zh": "能。README 说 tools/list 公开，npx worldmonitor tools 也可以在没有密钥时列出 MCP 工具。"
+    },
+    {
+      "q": "How does a call authenticate?",
+      "a": "With OAuth or an X-WorldMonitor-Key header.",
+      "q_zh": "调用怎么认证？",
+      "a_zh": "用 OAuth 或 X-WorldMonitor-Key 请求头。"
+    },
+    {
+      "q": "What does a free account include?",
+      "a": "The README says a free account includes cached-data calls each day, inside a small number of request windows. Pro raises the daily cap and adds live-data tools.",
+      "q_zh": "免费账户包含什么？",
+      "a_zh": "README 说免费账户每天有缓存数据调用，并且限制在少量请求窗口内。Pro 提高每日上限并加入实时数据工具。"
+    }
+  ],
   "license": "AGPL-3.0",
   "docs_url": "https://github.com/koala73/worldmonitor",
-  "thin": true,
   "status": "active",
   "added": "2026-12-18"
 }

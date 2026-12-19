@@ -8608,8 +8608,7 @@
     ],
     "install_command": "npx skills add https://github.com/heygen-com/hyperframes/tree/main/skills/figma",
     "updated": "2026-12-15T11:07:52Z",
-    "added": "2026-12-15",
-    "indexable": false,
+    "added": "2026-12-19",
     "logo_source": "https://github.com/heygen-com.png?size=128"
   },
   {
@@ -10365,8 +10364,7 @@
     "install": "mkdir -p ~/.claude/skills/taste-skill\ngit clone --depth 1 https://github.com/leonxlnx/taste-skill.git /tmp/taste-skill\ncp -R /tmp/taste-skill/skills/taste-skill ~/.claude/skills/taste-skill\nRestart the client so it reads the new skill folder.",
     "install_command": "npx skills add https://github.com/leonxlnx/taste-skill/tree/main/skills/taste-skill",
     "logo_source": "https://github.com/leonxlnx.png?size=128",
-    "added": "2026-12-16",
-    "indexable": false
+    "added": "2026-12-19"
   },
   {
     "slug": "google-agents-cli-deploy",
@@ -11348,6 +11346,161 @@
     "install_command": "npx skills add https://github.com/thuhoangle/hstack/tree/main/skills/showcase",
     "updated": "2026-12-11T09:37:36Z",
     "added": "2026-12-18",
+    "indexable": false
+  },
+  {
+    "slug": "google-agents-cli-publish",
+    "name": "Publish with agents-cli",
+    "group": "development",
+    "summary_en": "Register a deployed agent in Gemini Enterprise or Agent Registry.",
+    "summary_zh": "把已部署的 Agent 登记到 Gemini Enterprise 或 Agent Registry。",
+    "author": "Google",
+    "repo": "https://github.com/google/agents-cli",
+    "path": "skills/google-agents-cli-publish/SKILL.md",
+    "source_url": "https://github.com/google/agents-cli/blob/main/skills/google-agents-cli-publish/SKILL.md",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/google/agents-cli/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/google-agents-cli-publish\ngit clone --depth 1 https://github.com/google/agents-cli.git /tmp/agents-cli\ncp -R /tmp/agents-cli/skills/google-agents-cli-publish ~/.claude/skills/google-agents-cli-publish\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/google/agents-cli/tree/main/skills/google-agents-cli-publish",
+    "logo_source": "https://github.com/google.png?size=128",
+    "added": "2026-12-19"
+  },
+  {
+    "slug": "google-agents-cli-adk-code",
+    "name": "Write ADK agent code",
+    "group": "development",
+    "summary_en": "Write or fix ADK agent code, tools, callbacks, and workflow steps.",
+    "summary_zh": "编写或修正 ADK Agent 代码、工具、回调和工作流步骤。",
+    "author": "Google",
+    "repo": "https://github.com/google/agents-cli",
+    "path": "skills/google-agents-cli-adk-code/SKILL.md",
+    "source_url": "https://github.com/google/agents-cli/blob/main/skills/google-agents-cli-adk-code/SKILL.md",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/google/agents-cli/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/google-agents-cli-adk-code\ngit clone --depth 1 https://github.com/google/agents-cli.git /tmp/agents-cli\ncp -R /tmp/agents-cli/skills/google-agents-cli-adk-code ~/.claude/skills/google-agents-cli-adk-code\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "references/"
+    ],
+    "install_command": "npx skills add https://github.com/google/agents-cli/tree/main/skills/google-agents-cli-adk-code",
+    "logo_source": "https://github.com/google.png?size=128",
+    "added": "2026-12-19"
+  },
+  {
+    "slug": "google-agents-cli-workflow",
+    "name": "Build an agent with agents-cli",
+    "group": "development",
+    "summary_en": "Plan and build a new agent with agents-cli, from the spec through a local run.",
+    "summary_zh": "用 agents-cli 从规格做到本地运行，规划和搭建一个新 Agent。",
+    "author": "Google",
+    "repo": "https://github.com/google/agents-cli",
+    "path": "skills/google-agents-cli-workflow/SKILL.md",
+    "source_url": "https://github.com/google/agents-cli/blob/main/skills/google-agents-cli-workflow/SKILL.md",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/google/agents-cli/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/google-agents-cli-workflow\ngit clone --depth 1 https://github.com/google/agents-cli.git /tmp/agents-cli\ncp -R /tmp/agents-cli/skills/google-agents-cli-workflow ~/.claude/skills/google-agents-cli-workflow\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "references/"
+    ],
+    "install_command": "npx skills add https://github.com/google/agents-cli/tree/main/skills/google-agents-cli-workflow",
+    "logo_source": "https://github.com/google.png?size=128",
+    "added": "2026-12-19"
+  },
+  {
+    "slug": "last30days",
+    "name": "Last 30 days",
+    "group": "data",
+    "summary_en": "Research a topic from the last 30 days across social posts, news, and the web.",
+    "summary_zh": "检索某个主题最近 30 天的社交帖、新闻和网页。",
+    "author": "mvanhorn",
+    "repo": "https://github.com/mvanhorn/last30days-skill",
+    "path": "skills/last30days/SKILL.md",
+    "source_url": "https://github.com/mvanhorn/last30days-skill/blob/main/skills/last30days/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/mvanhorn/last30days-skill/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/last30days\ngit clone --depth 1 https://github.com/mvanhorn/last30days-skill.git /tmp/last30days-skill\ncp -R /tmp/last30days-skill/skills/last30days ~/.claude/skills/last30days\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "references/",
+      "scripts/",
+      "agents/",
+      "assets/"
+    ],
+    "install_command": "npx skills add https://github.com/mvanhorn/last30days-skill/tree/main/skills/last30days",
+    "logo_source": "https://github.com/mvanhorn.png?size=128",
+    "added": "2026-12-19"
+  },
+  {
+    "slug": "gstack",
+    "name": "gstack router",
+    "group": "practice",
+    "summary_en": "Route a request to the matching gstack skill for planning, review, QA, or shipping.",
+    "summary_zh": "把请求分到对应的 gstack 技能，用于规划、评审、测试或发布。",
+    "author": "garrytan",
+    "repo": "https://github.com/garrytan/gstack",
+    "path": "SKILL.md",
+    "source_url": "https://github.com/garrytan/gstack/blob/main/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/garrytan/gstack/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/gstack\ngit clone --depth 1 https://github.com/garrytan/gstack.git /tmp/gstack\ncp /tmp/gstack/SKILL.md /tmp/gstack/SKILL.md.tmpl ~/.claude/skills/gstack/\ncp -R /tmp/gstack/bin /tmp/gstack/references ~/.claude/skills/gstack/\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "SKILL.md.tmpl",
+      "bin/",
+      "references/"
+    ],
+    "install_command": "npx skills add https://github.com/garrytan/gstack",
+    "logo_source": "https://github.com/garrytan.png?size=128",
+    "added": "2026-12-19"
+  },
+  {
+    "slug": "gstack-qa",
+    "name": "QA with gstack",
+    "group": "development",
+    "summary_en": "Test a site, API, CLI, or job, then fix the bugs the run finds.",
+    "summary_zh": "测试网站、API、命令行或任务，并修复这次运行找到的问题。",
+    "author": "garrytan",
+    "repo": "https://github.com/garrytan/gstack",
+    "path": "qa/SKILL.md",
+    "source_url": "https://github.com/garrytan/gstack/blob/main/qa/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/garrytan/gstack/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/gstack-qa\ngit clone --depth 1 https://github.com/garrytan/gstack.git /tmp/gstack\ncp -R /tmp/gstack/qa ~/.claude/skills/gstack-qa\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "SKILL.md.tmpl",
+      "references/",
+      "sections/",
+      "templates/"
+    ],
+    "install_command": "npx skills add https://github.com/garrytan/gstack/tree/main/qa",
+    "logo_source": "https://github.com/garrytan.png?size=128",
+    "added": "2026-12-19"
+  },
+  {
+    "slug": "ea",
+    "name": "Executive assistant",
+    "group": "practice",
+    "summary_en": "Hand work to an assistant that delegates tasks and keeps a wiki of what it learns.",
+    "summary_zh": "把工作交给一个会分派任务、并用维基记下所学内容的助手。",
+    "author": "mattpocock",
+    "repo": "https://github.com/mattpocock/skills",
+    "path": "skills/in-progress/ea/SKILL.md",
+    "source_url": "https://github.com/mattpocock/skills/blob/main/skills/in-progress/ea/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/mattpocock/skills/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/ea\ngit clone --depth 1 https://github.com/mattpocock/skills.git /tmp/skills\ncp -R /tmp/skills/skills/in-progress/ea ~/.claude/skills/ea\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "agents/"
+    ],
+    "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/in-progress/ea",
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "added": "2026-12-19",
     "indexable": false
   }
 ]

@@ -1,0 +1,76 @@
+{
+  "name": "OpenDocKit",
+  "name_zh": "OpenDocKit",
+  "repo": "https://github.com/hyeonsang010716/OpenDocKit",
+  "summary_en": "Convert PDF, Office, HWP, EPUB, and image files on disk into Markdown for an agent.",
+  "summary_zh": "把磁盘上的 PDF、Office、HWP、EPUB 和图片转成给 Agent 用的 Markdown。",
+  "description_en": "The README starts the MCP server with uvx and opendockit-mcp --root pointing at a documents folder. The same server can be installed with pip install opendockit[mcp]. Conversion stays on the machine and needs no API key unless a vision extra is installed for pictures and scans. The root flag limits which folders the server may read. Long PDFs can be read by page. JustMCP has not run this server.",
+  "description_zh": "README 用 uvx 启动 MCP 服务器，并用 opendockit-mcp --root 指向文档目录。也可以用 pip install opendockit[mcp] 安装。转换留在本机；只有给图片和扫描件装了视觉附加包时才需要 API 密钥。root 参数限制服务器能读的目录。长 PDF 可以按页读取。本目录没有运行过这个服务器。",
+  "categories": [
+    "productivity",
+    "research-knowledge"
+  ],
+  "tasks": [
+    "convert a document to Markdown",
+    "read a PDF by page",
+    "read an Office or HWP file"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "opendockit-mcp",
+    "command": "uvx",
+    "args": [
+      "--no-build-package",
+      "cryptography",
+      "opendockit-mcp",
+      "--root",
+      "/path/to/documents"
+    ]
+  },
+  "example_prompts": [
+    "Convert this HWP report to Markdown and keep the headings.",
+    "Read this PDF by page and cite the page number.",
+    "Turn this spreadsheet into Markdown tables."
+  ],
+  "example_prompts_zh": [
+    "把这份 HWP 报告转成 Markdown，并保留标题。",
+    "按页读取这份 PDF，并标出页码。",
+    "把这个表格转成 Markdown 表格。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The --root path limits which folders the server may read. Replace the placeholder before connecting.",
+    "Picture and scan reading needs a vision extra and that provider's API key.",
+    "The HEIC extra pulls in codec libraries with GPL or LGPL licenses."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "--root 限制服务器能读的目录。连接前要替换占位路径。",
+    "读取图片和扫描件需要视觉附加包，以及对应服务的 API 密钥。",
+    "HEIC 附加包会带入 GPL 或 LGPL 许可的编解码库。"
+  ],
+  "faq": [
+    {
+      "q": "How does a client start it?",
+      "a": "The README uses uvx with opendockit-mcp and --root set to the documents folder.",
+      "q_zh": "客户端怎么启动？",
+      "a_zh": "README 用 uvx 运行 opendockit-mcp，并把 --root 设成文档目录。"
+    },
+    {
+      "q": "Does conversion need a network?",
+      "a": "A plain install converts locally and does not call the network. Vision extras are optional.",
+      "q_zh": "转换需要联网吗？",
+      "a_zh": "普通安装在本地转换，不访问网络。视觉附加包是可选的。"
+    },
+    {
+      "q": "Which files can it read?",
+      "a": "The README lists PDF, DOCX, PPTX, XLSX, HWP/HWPX, OpenDocument, RTF, EPUB, HTML, email, and images.",
+      "q_zh": "能读哪些文件？",
+      "a_zh": "README 列出 PDF、DOCX、PPTX、XLSX、HWP/HWPX、OpenDocument、RTF、EPUB、HTML、邮件和图片。"
+    }
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/hyeonsang010716/OpenDocKit",
+  "status": "active",
+  "added": "2026-12-19"
+}

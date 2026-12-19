@@ -1,0 +1,117 @@
+{
+  "name": "capsa",
+  "name_zh": "capsa",
+  "repo": "https://github.com/svetlovtech/capsa",
+  "summary_en": "Search and edit a self-hosted project memory of Markdown concepts over MCP.",
+  "summary_zh": "通过 MCP 搜索并编辑自托管的 Markdown 项目记忆。",
+  "description_en": "The README runs capsa and PostgreSQL with docker compose, then connects a client to the local /mcp endpoint with a bearer token. The same tools are available on stdio through capsa mcp. Default tools include memory_search, memory_get, memory_store, memory_edit, and memory_whoami. Task tools and okf_lint are on unless a plugin or CAPSA_TOOLS turns them off. memory_grep is off by default. Writes carry an expected_version check. JustMCP has not run this server.",
+  "description_zh": "README 用 docker compose 运行 capsa 和 PostgreSQL，然后让客户端带 bearer token 连接本地 /mcp。同样的工具也可以通过 capsa mcp 走 stdio。默认工具包括 memory_search、memory_get、memory_store、memory_edit 和 memory_whoami。任务工具和 okf_lint 默认开启，除非插件或 CAPSA_TOOLS 关掉它们。memory_grep 默认关闭。写入带 expected_version 检查。本目录没有运行过这个服务器。",
+  "categories": [
+    "productivity",
+    "databases-analytics"
+  ],
+  "tasks": [
+    "search project memory",
+    "store a project decision",
+    "list recent memory changes"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "docker": "ghcr.io/svetlovtech/capsa-server",
+    "command": "docker",
+    "args": [
+      "compose",
+      "up",
+      "-d"
+    ],
+    "env": [
+      {
+        "name": "CAPSA_TOKEN",
+        "secret": true,
+        "description": "Bearer token for the stdio bridge. HTTP clients send the same token as Authorization: Bearer."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "memory_search",
+      "description": "Search concepts by hybrid, vector, or word mode."
+    },
+    {
+      "name": "memory_get",
+      "description": "Read one concept, or several paths or headings in one call."
+    },
+    {
+      "name": "memory_store",
+      "description": "Store one concept, or up to 16 concepts at the end of a session."
+    },
+    {
+      "name": "memory_edit",
+      "description": "Edit a stored concept under a version check."
+    },
+    {
+      "name": "memory_list",
+      "description": "List concepts and sort them by use, opens, or last read."
+    },
+    {
+      "name": "memory_changes",
+      "description": "Read the audit feed of writes since a cursor or a time."
+    },
+    {
+      "name": "memory_whoami",
+      "description": "Read which token and scopes the current client is using."
+    },
+    {
+      "name": "okf_lint",
+      "description": "Check a bundle against the OKF lint rules."
+    }
+  ],
+  "example_prompts": [
+    "Which cover did we choose for the hiking guide?",
+    "Store today's decision about the guide cover and title color.",
+    "List memory changes since this morning."
+  ],
+  "example_prompts_zh": [
+    "徒步指南我们选了哪张封面？",
+    "把今天关于指南封面和标题颜色的决定存下来。",
+    "列出今天早上以来的记忆变更。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The database stays on a machine the user runs. Nothing in the README hosts the knowledge for many tenants.",
+    "A read token cannot call write tools. A disabled tool group is treated as unknown.",
+    "The local MCP URL is HTTP, so this listing records the Docker install rather than an https install.url.",
+    "Answers are capped by CAPSA_MCP_MAX_RESULT_BYTES."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "数据库留在用户自己运行的机器上。README 没有把它做成面向许多租户的托管服务。",
+    "只读令牌不能调用写入工具。被关掉的工具组会被当成未知工具。",
+    "本地 MCP 地址是 HTTP，所以本页记录 Docker 安装，而不是 https 的 install.url。",
+    "回答大小受 CAPSA_MCP_MAX_RESULT_BYTES 限制。"
+  ],
+  "faq": [
+    {
+      "q": "How do I start it?",
+      "a": "docker compose up -d starts PostgreSQL and the server. capsa init can also create a working install.",
+      "q_zh": "怎么启动？",
+      "a_zh": "docker compose up -d 会启动 PostgreSQL 和服务器。capsa init 也可以做出一套可用安装。"
+    },
+    {
+      "q": "How does search work?",
+      "a": "memory_search defaults to hybrid mode, which runs vector and word search and fuses the ranks.",
+      "q_zh": "搜索怎么工作？",
+      "a_zh": "memory_search 默认是 hybrid 模式，同时做向量搜索和词搜索，再合并排名。"
+    },
+    {
+      "q": "What stops a stale write?",
+      "a": "expected_version. Zero creates only. A matching number must be the stored version.",
+      "q_zh": "怎样防止过期写入？",
+      "a_zh": "用 expected_version。0 表示只能新建。其他数字必须等于已存储的版本。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/svetlovtech/capsa",
+  "status": "active",
+  "added": "2026-12-19"
+}

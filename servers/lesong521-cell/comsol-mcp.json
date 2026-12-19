@@ -1,0 +1,106 @@
+{
+  "name": "COMSOL MCP",
+  "name_zh": "COMSOL MCP",
+  "repo": "https://github.com/lesong521-cell/COMSOL-MCP",
+  "summary_en": "Build, solve, and inspect COMSOL models, or try the same tools in Mock mode without a license.",
+  "summary_zh": "构建、求解并检查 COMSOL 模型，也可以在没有许可证时用 Mock 模式试用同样的工具。",
+  "description_en": "The README starts a Mock server with uvx comsol-mcp serve --backend mock. Mock uses synthetic fields so tool calls and file exports can be tried without COMSOL. A licensed workstation uses pip install comsol-mcp[comsol] and comsol-mcp serve. Named tools include model_preflight_check, study_solve, field_evaluate, result_export, model_create, and comsol_doctor. The README says to call model_preflight_check before study_solve, and to pass the same dataset_tag and solution_index to evaluation and export. JustMCP has not run this server.",
+  "description_zh": "README 用 uvx comsol-mcp serve --backend mock 启动 Mock 服务器。Mock 使用合成场，因此不用安装 COMSOL 也能试工具调用和文件导出。有许可证的工作站使用 pip install comsol-mcp[comsol] 和 comsol-mcp serve。点名的工具包括 model_preflight_check、study_solve、field_evaluate、result_export、model_create 和 comsol_doctor。README 要求在 study_solve 之前调用 model_preflight_check，并在求值和导出时传入相同的 dataset_tag 和 solution_index。本目录没有运行过这个服务器。",
+  "categories": [
+    "developer-tools",
+    "research-knowledge"
+  ],
+  "tasks": [
+    "build a COMSOL model",
+    "solve a COMSOL study",
+    "export a field result"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "comsol-mcp",
+    "command": "uvx",
+    "args": [
+      "comsol-mcp",
+      "serve",
+      "--backend",
+      "mock"
+    ]
+  },
+  "tools": [
+    {
+      "name": "comsol_doctor",
+      "description": "Check the local COMSOL connection and environment."
+    },
+    {
+      "name": "model_create",
+      "description": "Create a model."
+    },
+    {
+      "name": "model_preflight_check",
+      "description": "Check a model before solving."
+    },
+    {
+      "name": "study_solve",
+      "description": "Solve a study. Live solves need a licensed workstation."
+    },
+    {
+      "name": "field_evaluate",
+      "description": "Evaluate a field on a chosen dataset and solution index."
+    },
+    {
+      "name": "result_export",
+      "description": "Export a result file from the solved model."
+    },
+    {
+      "name": "model_manage",
+      "description": "Open, save, close, list, or inspect a model."
+    }
+  ],
+  "example_prompts": [
+    "Start the Mock backend and create a simple model.",
+    "Run a preflight check, then solve the study.",
+    "Export the solved field as a PNG and a CSV."
+  ],
+  "example_prompts_zh": [
+    "启动 Mock 后端并创建一个简单模型。",
+    "先做预检，再求解这个研究。",
+    "把求解后的场导出成 PNG 和 CSV。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "Mock mode returns synthetic fields. A live solve needs a licensed COMSOL workstation.",
+    "Evaluation and export should use the same dataset_tag and solution_index.",
+    "Live solves in the README are on COMSOL 6.4. Versions 6.1 through 6.3 have offline checks."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "Mock 模式返回合成场。真实求解需要有许可证的 COMSOL 工作站。",
+    "求值和导出应使用相同的 dataset_tag 和 solution_index。",
+    "README 里的真实求解是在 COMSOL 6.4 上做的。6.1 到 6.3 只有离线检查。"
+  ],
+  "faq": [
+    {
+      "q": "Can I try it without COMSOL?",
+      "a": "Yes. uvx comsol-mcp serve --backend mock uses synthetic fields.",
+      "q_zh": "没有 COMSOL 能试用吗？",
+      "a_zh": "能。uvx comsol-mcp serve --backend mock 使用合成场。"
+    },
+    {
+      "q": "What should run before a solve?",
+      "a": "model_preflight_check, then study_solve.",
+      "q_zh": "求解前要先做什么？",
+      "a_zh": "先运行 model_preflight_check，再运行 study_solve。"
+    },
+    {
+      "q": "How do I keep a result reproducible?",
+      "a": "The README says to export a standalone Python script or native Java source on a licensed workstation.",
+      "q_zh": "怎样让结果可复现？",
+      "a_zh": "README 说可以导出独立的 Python 脚本，或在有许可证的工作站上生成原生 Java 源码。"
+    }
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.lesong521-cell/comsol-mcp",
+  "docs_url": "https://github.com/lesong521-cell/COMSOL-MCP",
+  "status": "active",
+  "added": "2026-12-19"
+}

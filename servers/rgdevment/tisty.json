@@ -1,0 +1,74 @@
+{
+  "name": "Tisty",
+  "name_zh": "Tisty",
+  "repo": "https://github.com/rgdevment/Tisty",
+  "summary_en": "Read and update local Markdown notes, documents, and tasks through the Tisty desktop MCP server.",
+  "summary_zh": "通过 Tisty 桌面应用的 MCP 服务器，读取并更新本地 Markdown 笔记、文档和任务。",
+  "description_en": "The README installs the Tisty desktop app on Windows or macOS, then connects an agent with npx -y tisty-mcp. Settings, Agents can connect installed agents automatically. The app stores plain Markdown files and an append-only log on disk, with a SQLite cache. The README says there is no account and no telemetry, and the local MCP door can be stopped from the app. Agents in WSL can connect to Tisty on Windows. JustMCP has not run this server.",
+  "description_zh": "README 在 Windows 或 macOS 上安装 Tisty 桌面应用，再用 npx -y tisty-mcp 连接 Agent。设置里的 Agents 可以自动连接已安装的 Agent。应用在磁盘上保存纯 Markdown 文件和只追加日志，并用 SQLite 做缓存。README 说没有账户、没有遥测，并且可以在应用里关掉本地 MCP。WSL 里的 Agent 可以连接 Windows 上的 Tisty。本目录没有运行过这个服务器。",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "read a local note",
+    "update a task",
+    "search local documents"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "tisty-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "tisty-mcp"
+    ]
+  },
+  "example_prompts": [
+    "Open the current task in Tisty and list the next unfinished steps.",
+    "Add a note to this task with the pull request result.",
+    "Find the document about the release checklist."
+  ],
+  "example_prompts_zh": [
+    "打开 Tisty 里的当前任务，列出还没完成的下一步。",
+    "把这次拉取请求的结果记到这个任务上。",
+    "找出关于发布清单的那份文档。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The desktop app must be installed and running. The npm package is the MCP launcher.",
+    "The README supports Windows and macOS, not Linux as a desktop install.",
+    "The repository license is AGPL-3.0.",
+    "The README says the app checks for a new version unless that check is turned off."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "必须先安装并运行桌面应用。npm 包是 MCP 启动器。",
+    "README 支持 Windows 和 macOS，桌面安装不包括 Linux。",
+    "仓库许可证是 AGPL-3.0。",
+    "README 说应用会检查新版本，除非关掉这项检查。"
+  ],
+  "faq": [
+    {
+      "q": "What do I install?",
+      "a": "The Tisty desktop app, then the MCP launcher npx -y tisty-mcp. Node.js 18 or newer is required for the launcher.",
+      "q_zh": "要安装什么？",
+      "a_zh": "先装 Tisty 桌面应用，再运行 MCP 启动器 npx -y tisty-mcp。启动器需要 Node.js 18 或更新。"
+    },
+    {
+      "q": "Where is the data?",
+      "a": "Plain Markdown files and an append-only log on the local disk, with a SQLite cache.",
+      "q_zh": "数据在哪里？",
+      "a_zh": "本地磁盘上的纯 Markdown 文件和只追加日志，外加一个 SQLite 缓存。"
+    },
+    {
+      "q": "Can I stop agent access?",
+      "a": "Yes. The README says the local MCP door can be closed from the app with Stop it.",
+      "q_zh": "能停止 Agent 访问吗？",
+      "a_zh": "能。README 说可以在应用里用 Stop it 关掉本地 MCP。"
+    }
+  ],
+  "license": "AGPL-3.0",
+  "docs_url": "https://github.com/rgdevment/Tisty",
+  "status": "active",
+  "added": "2026-12-19"
+}

@@ -1,0 +1,87 @@
+{
+  "name": "Cairnmind",
+  "name_zh": "Cairnmind",
+  "repo": "https://github.com/piotrwozn/cairnmind",
+  "summary_en": "Answer coding questions from verified project memory, or return unknown when the quote is gone.",
+  "summary_zh": "用经过核对的项目记忆回答编程问题；原文对不上时返回 unknown。",
+  "description_en": "The README runs Cairnmind as a local service. External MCP clients connect with cairnmind mcp --client external after the PyPI package is installed. ask returns a verbatim quote checked against the current file, or unknown. Marking a task done is blocked when the code changed after the last passing check. The README says the external stdio server exposes 8 tools and names resume_context and check_status. cairnmind mcp generate writes client presets. JustMCP has not run this server.",
+  "description_zh": "README 把 Cairnmind 作为本地服务运行。安装 PyPI 包后，外部 MCP 客户端用 cairnmind mcp --client external 连接。ask 返回对照当前文件核对过的原文，否则返回 unknown。如果上次通过的检查之后代码又改了，把任务标成 done 会被拦住。README 说外部 stdio 服务器有 8 个工具，并点名 resume_context 和 check_status。cairnmind mcp generate 会写入客户端预设。本目录没有运行过这个服务器。",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "ask verified project memory",
+    "check a task against tests",
+    "resume a coding session"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "cairnmind",
+    "command": "cairnmind",
+    "args": [
+      "mcp",
+      "--client",
+      "external"
+    ]
+  },
+  "tools": [
+    {
+      "name": "ask",
+      "description": "Answer from project memory with a verbatim quote, or return unknown."
+    },
+    {
+      "name": "resume_context",
+      "description": "Read the plan and task versions a session must acknowledge before it writes."
+    },
+    {
+      "name": "check_status",
+      "description": "Read whether a task's check run still matches the current code."
+    }
+  ],
+  "example_prompts": [
+    "Ask Cairnmind where this flag is defined and quote the file.",
+    "Check whether this task can be marked done against the current code.",
+    "Resume the last session context before writing a memory update."
+  ],
+  "example_prompts_zh": [
+    "问 Cairnmind 这个开关定义在哪里，并引用文件原文。",
+    "对照当前代码，检查这个任务能不能标成完成。",
+    "在写入记忆更新前，先恢复上一次会话上下文。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "An answer must quote current source text. If the quote no longer matches, the result is unknown.",
+    "A coding session cannot write memory until it acknowledges the plan and task versions it read.",
+    "External clients use an evidence-degraded session, as the README says."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "回答必须引用当前源码原文。原文对不上时结果是 unknown。",
+    "编码会话在确认读过的计划和任务版本之前，不能写入记忆。",
+    "README 说外部客户端使用证据降级的会话。"
+  ],
+  "faq": [
+    {
+      "q": "How does an external client connect?",
+      "a": "Install the cairnmind package, then run cairnmind mcp --client external. cairnmind mcp generate can write the client preset.",
+      "q_zh": "外部客户端怎么连接？",
+      "a_zh": "先安装 cairnmind 包，再运行 cairnmind mcp --client external。cairnmind mcp generate 可以写入客户端预设。"
+    },
+    {
+      "q": "What does ask return?",
+      "a": "A verbatim quote checked against the current file, or unknown.",
+      "q_zh": "ask 返回什么？",
+      "a_zh": "对照当前文件核对过的原文，或者 unknown。"
+    },
+    {
+      "q": "When is done blocked?",
+      "a": "When a test-gated task's code changed after the last passing check run.",
+      "q_zh": "什么时候不能标成完成？",
+      "a_zh": "当需要测试的任务在上次通过的检查之后代码又改了。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/piotrwozn/cairnmind",
+  "status": "active",
+  "added": "2026-12-19"
+}

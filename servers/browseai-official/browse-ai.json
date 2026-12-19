@@ -2,33 +2,67 @@
   "name": "Browse AI",
   "name_zh": "Browse AI",
   "repo": "https://github.com/BrowseAI-Official/BrowseAI-Plugin",
-  "summary_en": "Run a Browse AI robot and read the structured rows it extracted.",
-  "summary_zh": "运行 Browse AI 机器人，并读取它抽出的结构化结果。",
-  "description_en": "mcp_config.json and the registry entry ai.browse/browse-ai point at a hosted Streamable HTTP endpoint. The README also documents a plugin install for coding agents. Running a robot can spend the signed-in workspace's credits. JustMCP has not run this server.",
-  "description_zh": "mcp_config.json 和注册项 ai.browse/browse-ai 指向托管的 Streamable HTTP 端点。README 也为编程 Agent 写了插件安装。运行机器人会消耗已登录工作区的额度。本目录没有运行过这个服务器。",
+  "summary_en": "Train and run Browse AI robots, then export the rows or watch a page for changes.",
+  "summary_zh": "训练并运行 Browse AI 机器人，导出抓到的行，或监视页面变化。",
+  "description_en": "The README points a client at the hosted Streamable HTTP endpoint and says the first call opens a browser so the user can sign in. There is no API key to copy. The server can read a workspace, train or fix a robot, run it once or in bulk, set up a monitor, and export captured rows. Running a robot, a bulk run, or a monitor spends workspace credits. The README does not name individual tool identifiers, so this page describes the actions the README lists rather than inventing tool names. JustMCP has not run this server.",
+  "description_zh": "README 让客户端连接托管的 Streamable HTTP 端点，并说明第一次调用会打开浏览器让用户登录。不需要复制 API 密钥。服务器可以读取工作区、训练或修复机器人、单次或批量运行、设置监视，并导出抓到的行。运行机器人、批量任务或监视会消耗工作区额度。README 没有列出具体工具名，因此本页只写 README 列出的动作。本目录没有运行过这个服务器。",
   "categories": [
     "search-scraping"
   ],
   "tasks": [
     "run a website robot",
-    "read extracted rows"
+    "export extracted rows",
+    "monitor a page"
   ],
   "transport": "streamable-http",
   "install": {
     "url": "https://mcp.browse.ai/mcp"
   },
   "example_prompts": [
-    "Extract product names and prices from this category page.",
-    "Monitor this pricing page each morning and report what changed."
+    "Build a robot that extracts every product name, price and URL from this category page.",
+    "Monitor this pricing page every morning and tell me what changed.",
+    "Run my job-listings robot on these 200 URLs and export the results as CSV."
   ],
   "example_prompts_zh": [
-    "从这个分类页抽出产品名称和价格。",
-    "每天早上查看这个定价页，并报告变化。"
+    "做一个机器人，从这个分类页抽出每个产品的名称、价格和链接。",
+    "每天早上查看这个定价页，并告诉我改了什么。",
+    "用我的招聘列表机器人跑这 200 个链接，并把结果导出成 CSV。"
   ],
-  "registry_name": "ai.browse/browse-ai",
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The first connection opens a browser sign-in. There is no API key in the README.",
+    "Running a robot, a bulk run, or a monitor spends the signed-in workspace's credits.",
+    "The README says the server cannot delete robots, tasks, or captured data, and cannot change workspace membership."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "第一次连接会打开浏览器登录。README 里没有 API 密钥。",
+    "运行机器人、批量任务或监视会消耗已登录工作区的额度。",
+    "README 说服务器不能删除机器人、任务或已抓取的数据，也不能改工作区成员。"
+  ],
+  "faq": [
+    {
+      "q": "How does a client connect?",
+      "a": "Add a remote Streamable HTTP server with the URL on this page. The README says the first use opens a browser to sign in to Browse AI.",
+      "q_zh": "客户端怎么连接？",
+      "a_zh": "用本页的地址添加远程 Streamable HTTP 服务器。README 说第一次使用会打开浏览器登录 Browse AI。"
+    },
+    {
+      "q": "Does reading a workspace cost credits?",
+      "a": "The README says reading the workspace changes nothing and costs nothing. Running robots, bulk runs, and monitors spends credits.",
+      "q_zh": "读取工作区会扣额度吗？",
+      "a_zh": "README 说读取工作区不改任何东西，也不扣费。运行机器人、批量任务和监视会消耗额度。"
+    },
+    {
+      "q": "Can it delete a robot?",
+      "a": "The README says it can delete monitors, scheduled exports, workflows, and formula columns, and it cannot delete robots, tasks, or captured data.",
+      "q_zh": "它能删除机器人吗？",
+      "a_zh": "README 说它可以删除监视、定时导出、工作流和公式列，但不能删除机器人、任务或已抓取的数据。"
+    }
+  ],
   "license": "MIT",
+  "registry_name": "ai.browse/browse-ai",
   "docs_url": "https://github.com/BrowseAI-Official/BrowseAI-Plugin",
-  "thin": true,
   "status": "active",
   "added": "2026-12-18"
 }

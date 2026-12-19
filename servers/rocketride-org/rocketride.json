@@ -2,24 +2,73 @@
   "name": "RocketRide",
   "name_zh": "RocketRide",
   "repo": "https://github.com/rocketride-org/rocketride-server",
-  "summary_en": "Build and run agent pipelines on RocketRide through its hosted MCP endpoint.",
-  "summary_zh": "通过 RocketRide 的托管 MCP 端点构建并运行 Agent 流水线。",
-  "description_en": "The README connects Claude Code to the hosted Streamable HTTP endpoint and also documents pip install rocketride for the CLI. Pipelines are .pipe files. The README names an experimental agent tool, agent_rocketride, and says a coding agent builds and runs pipelines over the built-in MCP server. Individual tool names beyond that are not listed in the README, so this page stays a short record.",
-  "description_zh": "README 让 Claude Code 连接托管的 Streamable HTTP 端点，并用 pip install rocketride 安装 CLI。流水线是 .pipe 文件。README 提到一个实验性工具 agent_rocketride，并说编程 Agent 通过内置 MCP 服务器构建和运行流水线。除此之外的具体工具名没有列在 README 里，因此本页先保留为简短记录。",
+  "summary_en": "Build and run RocketRide agent pipelines from a coding agent over the hosted MCP endpoint.",
+  "summary_zh": "通过托管 MCP 端点，让编程 Agent 构建并运行 RocketRide 的 Agent 流水线。",
+  "description_en": "The README connects Claude Code to the hosted Streamable HTTP endpoint and signs in with /mcp. Pipelines are .pipe files. An agent is a pipeline with an agent node wired to a model and tools. The README names one experimental tool, agent_rocketride, which plans, calls tools, and calls other agents. It also documents pip install rocketride for the Python SDK. Pipelines run in a separate engine process started by the IDE extension, docker run, or RocketRide Cloud. JustMCP has not run this server.",
+  "description_zh": "README 让 Claude Code 连接托管的 Streamable HTTP 端点，并用 /mcp 登录。流水线是 .pipe 文件。一个 Agent 是把 Agent 节点接到模型和工具上的流水线。README 点名一个实验性工具 agent_rocketride，用来规划、调用工具并调用其他 Agent。它也写了用 pip install rocketride 安装 Python SDK。流水线跑在单独的引擎进程里，由 IDE 扩展、docker run 或 RocketRide Cloud 启动。本目录没有运行过这个服务器。",
   "categories": [
     "developer-tools"
   ],
   "tasks": [
-    "build an agent pipeline"
+    "build an agent pipeline",
+    "run a pipeline from a coding agent"
   ],
   "transport": "streamable-http",
   "install": {
     "pypi": "rocketride",
     "url": "https://api.rocketride.ai/mcp"
   },
+  "tools": [
+    {
+      "name": "agent_rocketride",
+      "description": "Experimental agent tool named in the README. It plans, calls tools, and calls other agents.",
+      "description_zh": "README 点名的实验性 Agent 工具。它会规划、调用工具，并调用其他 Agent。"
+    }
+  ],
+  "example_prompts": [
+    "Connect to the hosted RocketRide MCP and sign in.",
+    "Build a pipeline that wires an agent node to a model and a tool.",
+    "Run the pipeline in the local engine and show the result."
+  ],
+  "example_prompts_zh": [
+    "连接托管的 RocketRide MCP 并登录。",
+    "建一条流水线，把 Agent 节点接到模型和一个工具上。",
+    "在本地引擎里运行这条流水线并给出结果。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README says agents cannot yet resume after the engine stops or pause for a person.",
+    "A webhook is one request and one answer, with no retries.",
+    "The Python SDK needs Python 3.10 or newer. Older Pythons get an outdated 1.0 release."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "README 说 Agent 还不能在引擎停止后恢复，也不能停下来等人。",
+    "Webhook 是一次请求一次回答，没有重试。",
+    "Python SDK 需要 Python 3.10 或更新。更旧的 Python 会装到过时的 1.0 版本。"
+  ],
+  "faq": [
+    {
+      "q": "How do I connect Claude Code?",
+      "a": "The README uses claude mcp add with the hosted HTTP endpoint, then /mcp to sign in.",
+      "q_zh": "怎么连接 Claude Code？",
+      "a_zh": "README 用 claude mcp add 接上托管 HTTP 端点，再用 /mcp 登录。"
+    },
+    {
+      "q": "Where do pipelines run?",
+      "a": "In a separate engine process. The IDE extension, docker run, or RocketRide Cloud can host it.",
+      "q_zh": "流水线在哪里运行？",
+      "a_zh": "在单独的引擎进程里。IDE 扩展、docker run 或 RocketRide Cloud 都可以承载它。"
+    },
+    {
+      "q": "What file is a pipeline?",
+      "a": "A .pipe JSON file. The README says the same format works locally, self-hosted, and on Cloud, with a few nodes limited to one side.",
+      "q_zh": "流水线是什么文件？",
+      "a_zh": "一个 .pipe JSON 文件。README 说同一格式可用于本地、自托管和 Cloud，少数节点只在其中一侧可用。"
+    }
+  ],
   "license": "MIT",
   "docs_url": "https://github.com/rocketride-org/rocketride-server",
-  "thin": true,
   "status": "active",
   "added": "2026-12-18"
 }

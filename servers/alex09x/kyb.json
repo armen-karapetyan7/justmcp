@@ -1,0 +1,90 @@
+{
+  "name": "KYB",
+  "name_zh": "KYB",
+  "repo": "https://github.com/alex09x/kyb",
+  "summary_en": "Search a Git-backed knowledge base, file incidents, and track tasks for a fleet of agents.",
+  "summary_zh": "搜索以 Git 保存的知识库，登记事故，并跟踪一组 Agent 的任务。",
+  "description_en": "The README runs a self-hosted server from the ghcr.io/alex09x/kyb image with docker compose. MCP is served by that process; clients connect to the local HTTP port after the server is up. Named MCP tools include kyb_brief, kyb_context, and the kyb_confident_* decision-journal family. rm and reindex are not exposed over MCP. By default KYB_AUTH is off and the server trusts the network it listens on. A server bound beyond loopback will not start unless auth is chosen. JustMCP has not run this server.",
+  "description_zh": "README 用 docker compose 从 ghcr.io/alex09x/kyb 镜像运行自托管服务器。MCP 由该进程提供；服务器起来后，客户端连接本地 HTTP 端口。点名的 MCP 工具包括 kyb_brief、kyb_context，以及决策日志这一组 kyb_confident_*。rm 和 reindex 不通过 MCP 暴露。默认 KYB_AUTH 为 off，服务器信任它所监听的网络。如果绑定到回环以外的地址，必须先选择认证方式，否则不会启动。本目录没有运行过这个服务器。",
+  "categories": [
+    "productivity",
+    "developer-tools"
+  ],
+  "tasks": [
+    "search agent knowledge",
+    "file an incident",
+    "read a project brief"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "docker": "ghcr.io/alex09x/kyb",
+    "command": "docker",
+    "args": [
+      "compose",
+      "up",
+      "-d"
+    ]
+  },
+  "tools": [
+    {
+      "name": "kyb_brief",
+      "description": "Read what is live for the project before starting work."
+    },
+    {
+      "name": "kyb_context",
+      "description": "Read knowledge context over MCP."
+    },
+    {
+      "name": "kyb_confident_*",
+      "description": "Decision-journal tools. The README names the MCP family kyb_confident_*."
+    }
+  ],
+  "example_prompts": [
+    "Give me the KYB brief for this project before I start.",
+    "Search the knowledge base for how we fixed the last deploy failure.",
+    "File an incident for the outage and link the knowledge entries it concerns."
+  ],
+  "example_prompts_zh": [
+    "开始前先给我这个项目的 KYB 简报。",
+    "在知识库里查上次部署失败是怎么修好的。",
+    "为这次故障登记事故，并链到相关的知识条目。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The compose command must run in a folder that has the compose file. Data lives in ./data.",
+    "Default auth is off. Turn tokens on before exposing the port beyond this machine.",
+    "KYB speaks plain HTTP. Put a TLS proxy in front before serving anyone outside a trusted network.",
+    "The local MCP URL is HTTP, so this listing records the Docker install rather than an https install.url."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "compose 命令要在有 compose 文件的目录里运行。数据放在 ./data。",
+    "默认认证是关闭的。把端口暴露到本机以外之前要打开令牌。",
+    "KYB 使用明文 HTTP。在可信网络以外提供服务前，要在前面放 TLS 代理。",
+    "本地 MCP 地址是 HTTP，所以本页记录 Docker 安装，而不是 https 的 install.url。"
+  ],
+  "faq": [
+    {
+      "q": "How do I start the server?",
+      "a": "The compose file uses image ghcr.io/alex09x/kyb. docker compose up -d starts it, and the default port is 9310 on loopback.",
+      "q_zh": "怎么启动服务器？",
+      "a_zh": "compose 文件使用镜像 ghcr.io/alex09x/kyb。docker compose up -d 启动它，默认端口是本机回环上的 9310。"
+    },
+    {
+      "q": "Which tools are kept off MCP?",
+      "a": "The README says rm and reindex are not exposed over MCP.",
+      "q_zh": "哪些工具不走 MCP？",
+      "a_zh": "README 说 rm 和 reindex 不通过 MCP 暴露。"
+    },
+    {
+      "q": "Is auth on by default?",
+      "a": "No. KYB_AUTH defaults to off. A bind beyond loopback will not start until auth is set to required or explicitly left off.",
+      "q_zh": "默认开启认证吗？",
+      "a_zh": "没有。KYB_AUTH 默认是 off。绑定到回环以外时，必须把认证设为 required，或明确保持关闭，否则不会启动。"
+    }
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/alex09x/kyb",
+  "status": "active",
+  "added": "2026-12-19"
+}

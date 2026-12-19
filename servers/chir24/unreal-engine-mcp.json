@@ -1,14 +1,18 @@
 {
   "name": "EngineWire",
   "repo": "https://github.com/ChiR24/Unreal_mcp",
-  "summary_en": "Call the Unreal Editor through one local MCP tool that searches and runs editor actions.",
-  "description_en": "The README's local config runs npx -y unreal-engine-mcp-server and sets UE_PROJECT_PATH to the project folder or .uproject file. The proxy uses that path to find the editor capability token. The editor plugin must already be running.",
+  "summary_en": "Drive a running Unreal Editor from an MCP client through a local plugin and a stdio or HTTP bridge.",
+  "summary_zh": "通过本地插件和 stdio 或 HTTP 桥，让 MCP 客户端操作正在运行的 Unreal 编辑器。",
+  "description_en": "The README connects a client to a running Unreal Editor. One path is the editor plugin's local Streamable HTTP server. The other is npx -y unreal-engine-mcp-server, which talks to that same editor. UE_PROJECT_PATH points at the project folder or .uproject file so the proxy can find the capability token. Clients list one MCP tool, unreal. Asset, Blueprint, actor, level, and editor actions run through that gateway. Direct calls to the older tool names are refused. The editor plugin must already be running. JustMCP has not run this server.",
+  "description_zh": "README 把客户端接到正在运行的 Unreal 编辑器。一条路径是编辑器插件自己的本地 Streamable HTTP 服务。另一条是 npx -y unreal-engine-mcp-server，它再连到同一个编辑器。UE_PROJECT_PATH 指向项目目录或 .uproject，代理用它找到能力令牌。客户端只列出一个 MCP 工具 unreal。资源、Blueprint、Actor、关卡和编辑器动作都经过这个入口。直接调用旧工具名会被拒绝。编辑器插件必须已经在运行。本目录没有运行过这个服务器。",
   "categories": [
-    "developer-tools"
+    "developer-tools",
+    "media-food-hobby"
   ],
   "tasks": [
     "search Unreal editor actions",
-    "run an editor action"
+    "run an editor action",
+    "edit a level or Blueprint"
   ],
   "transport": "stdio",
   "install": {
@@ -29,12 +33,48 @@
   "tools": [
     {
       "name": "unreal",
-      "description": "One tool with search and call operations for editor capabilities, as the README describes."
+      "description": "The only tool clients list. Search, describe, or run an editor action such as assets, Blueprints, actors, levels, or editor control."
+    }
+  ],
+  "example_prompts": [
+    "List the editor actions this Unreal project exposes.",
+    "Place a point light in the open level and name it.",
+    "Open the player Blueprint and report its parent class."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The Unreal Editor and its plugin must already be running.",
+    "The local HTTP path is loopback only. The schema cannot store that address as install.url.",
+    "Asset paths are limited to the content roots the README names."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "Unreal 编辑器和它的插件必须已经在运行。",
+    "本地 HTTP 路径只在本机回环。schema 不能把这个地址写成 install.url。",
+    "资源路径限于 README 点名的内容根目录。"
+  ],
+  "faq": [
+    {
+      "q": "Do I need the editor open?",
+      "a": "Yes. The README says the client talks to a running Unreal Editor through the plugin.",
+      "q_zh": "需要打开编辑器吗？",
+      "a_zh": "需要。README 说客户端通过插件与正在运行的 Unreal 编辑器通信。"
+    },
+    {
+      "q": "What is UE_PROJECT_PATH?",
+      "a": "The project folder or .uproject file. The stdio proxy uses it to find the editor capability token.",
+      "q_zh": "UE_PROJECT_PATH 是什么？",
+      "a_zh": "项目目录或 .uproject 文件。stdio 代理用它找到编辑器能力令牌。"
+    },
+    {
+      "q": "Which Unreal versions?",
+      "a": "The README names Unreal Engine 5.0 through 5.9.",
+      "q_zh": "支持哪些 Unreal 版本？",
+      "a_zh": "README 写的是 Unreal Engine 5.0 到 5.9。"
     }
   ],
   "license": "MIT",
   "docs_url": "https://github.com/ChiR24/Unreal_mcp",
-  "thin": true,
   "status": "active",
   "added": "2026-12-17"
 }
