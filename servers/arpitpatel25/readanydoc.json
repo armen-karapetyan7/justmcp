@@ -1,0 +1,90 @@
+{
+  "name": "ReadAnyDoc",
+  "name_zh": "ReadAnyDoc",
+  "repo": "https://github.com/arpitpatel25/ReadAnyDoc",
+  "summary_en": "Parse a PDF, scan, or Office file into Markdown or schema fields with page citations.",
+  "summary_zh": "把 PDF、扫描件或 Office 文件解析成 Markdown 或带页内引用的字段。",
+  "description_en": "The README installs the MCP extra with pip install readanydoc[engine,mcp] and starts it with readanydoc mcp. Claude Code can pass ANTHROPIC_API_KEY. Two tools are named: parse_document and extract_fields. Results can include typed blocks, tables, Markdown, and the place on the page a value came from. The default vision model is a hosted Claude model; OpenAI models and a local OpenAI-compatible server also work. JustMCP has not run this server.",
+  "description_zh": "README 用 pip install readanydoc[engine,mcp] 安装 MCP 附加包，并用 readanydoc mcp 启动。Claude Code 可以传入 ANTHROPIC_API_KEY。点名了两个工具：parse_document 和 extract_fields。结果可以包含带类型的块、表格、Markdown，以及某个值在页面上的位置。默认视觉模型是托管的 Claude 模型；OpenAI 模型和本地的 OpenAI 兼容服务也可以用。本目录没有运行过这个服务器。",
+  "categories": [
+    "productivity",
+    "research-knowledge"
+  ],
+  "tasks": [
+    "parse a document",
+    "extract fields with citations",
+    "read a scanned page"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "readanydoc",
+    "command": "readanydoc",
+    "args": [
+      "mcp"
+    ],
+    "env": [
+      {
+        "name": "ANTHROPIC_API_KEY",
+        "secret": true,
+        "description": "Key for the default hosted vision model. Other model accounts are configured as the README describes."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "parse_document",
+      "description": "Parse a local PDF, scan, photo, or Office file."
+    },
+    {
+      "name": "extract_fields",
+      "description": "Extract schema fields with citations back to the page."
+    }
+  ],
+  "example_prompts": [
+    "Parse this invoice PDF and return Markdown with tables.",
+    "Extract the invoice number, date, and total, with a citation for each field.",
+    "Read this scanned claim form and mark low-confidence yes or no answers."
+  ],
+  "example_prompts_zh": [
+    "解析这份发票 PDF，返回带表格的 Markdown。",
+    "抽出账单编号、日期和合计，并为每个字段给出引用。",
+    "读取这份扫描的理赔表，并把低把握的是否答案标出来。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "Parsing sends page images to the configured vision model account.",
+    "The README says barcodes and charts are not read yet.",
+    "A yes or no answer that is not printed as one word is marked low confidence."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "解析会把页面图像发到所配置的视觉模型账户。",
+    "README 说目前还不读取条码和图表。",
+    "如果是否答案不是印成一个词，会被标成低把握。"
+  ],
+  "faq": [
+    {
+      "q": "How do I start the MCP server?",
+      "a": "pip install readanydoc[engine,mcp], then readanydoc mcp. Claude Code can add it with the API key in the environment.",
+      "q_zh": "怎么启动 MCP 服务器？",
+      "a_zh": "先 pip install readanydoc[engine,mcp]，再运行 readanydoc mcp。Claude Code 可以把 API 密钥放在环境变量里添加。"
+    },
+    {
+      "q": "What do the two tools do?",
+      "a": "parse_document returns the document. extract_fields returns schema fields with citations.",
+      "q_zh": "两个工具分别做什么？",
+      "a_zh": "parse_document 返回文档。extract_fields 返回带引用的字段。"
+    },
+    {
+      "q": "Can it run a local model?",
+      "a": "Yes. The README says a local vision model through Ollama, vLLM, or another OpenAI-compatible server also works.",
+      "q_zh": "能用本地模型吗？",
+      "a_zh": "能。README 说通过 Ollama、vLLM 或其他 OpenAI 兼容服务使用本地视觉模型也可以。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.arpitpatel25/readanydoc",
+  "docs_url": "https://github.com/arpitpatel25/ReadAnyDoc",
+  "status": "active",
+  "added": "2026-12-19"
+}

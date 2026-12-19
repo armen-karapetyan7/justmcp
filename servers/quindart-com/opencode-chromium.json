@@ -1,0 +1,91 @@
+{
+  "name": "OpenCode Chromium",
+  "name_zh": "OpenCode Chromium",
+  "repo": "https://github.com/Quindart-com/opencode-chromium",
+  "summary_en": "Drive Chromium or Firefox from an MCP client with four browser tools and a local extension.",
+  "summary_zh": "用四个浏览器工具和本地扩展，让 MCP 客户端操作 Chromium 或 Firefox。",
+  "description_en": "The README installs a browser extension, then starts a stdio MCP server with npx -y opencode-chromium@latest mcp. The four tools are browser_run, browser_observe, browser_session, and browser_finalize. browser_observe in read mode returns the page as short lines with ref targets. A session controls only tabs it opened or was allowed to claim. The setup command npx -y opencode-chromium@latest setup --all writes client config. JustMCP has not run this server.",
+  "description_zh": "README 先安装浏览器扩展，再用 npx -y opencode-chromium@latest mcp 启动 stdio MCP 服务器。四个工具是 browser_run、browser_observe、browser_session 和 browser_finalize。browser_observe 的 read 模式把页面读成带 ref 目标的短行。一个会话只能控制它打开的标签，或被允许接管的标签。setup --all 会写入客户端配置。本目录没有运行过这个服务器。",
+  "categories": [
+    "browser-automation"
+  ],
+  "tasks": [
+    "observe a browser page",
+    "run a browser action",
+    "manage a browser session"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "opencode-chromium",
+    "command": "npx",
+    "args": [
+      "-y",
+      "opencode-chromium@latest",
+      "mcp"
+    ]
+  },
+  "tools": [
+    {
+      "name": "browser_run",
+      "description": "Run a browser action against a page the session controls."
+    },
+    {
+      "name": "browser_observe",
+      "description": "Read the page. Mode read returns short lines with ref targets."
+    },
+    {
+      "name": "browser_session",
+      "description": "Open or claim tabs for this session."
+    },
+    {
+      "name": "browser_finalize",
+      "description": "Finish the session. With the extension, finished tabs stay in a group for review."
+    }
+  ],
+  "example_prompts": [
+    "Open this documentation page and read the headings.",
+    "Click the matching ref on the current page.",
+    "Close the tabs this session opened and leave my own tabs alone."
+  ],
+  "example_prompts_zh": [
+    "打开这个文档页并读出标题。",
+    "点击当前页上对应的 ref。",
+    "关掉这个会话打开的标签，不要动我自己的标签。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The matching browser extension must be installed before the tools can attach.",
+    "A session controls only tabs it opened or that the user allowed it to claim.",
+    "Cloud decision assistance and screenshot sharing stay off until the user turns them on."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "工具接入前必须先安装对应的浏览器扩展。",
+    "一个会话只能控制它打开的标签，或用户允许它接管的标签。",
+    "云端决策辅助和截图分享默认关闭，要用户自己打开。"
+  ],
+  "faq": [
+    {
+      "q": "What starts the MCP server?",
+      "a": "npx -y opencode-chromium@latest mcp. The README also has setup --all to write client config.",
+      "q_zh": "怎么启动 MCP 服务器？",
+      "a_zh": "npx -y opencode-chromium@latest mcp。README 也提供 setup --all 来写入客户端配置。"
+    },
+    {
+      "q": "Which browsers?",
+      "a": "Chromium, Firefox, and LibreWolf through their extensions. Ladybird is experimental.",
+      "q_zh": "支持哪些浏览器？",
+      "a_zh": "通过扩展支持 Chromium、Firefox 和 LibreWolf。Ladybird 仍是实验性的。"
+    },
+    {
+      "q": "How does a page read come back?",
+      "a": "browser_observe in read mode returns short lines with ref targets. A repeat read returns only what changed.",
+      "q_zh": "页面怎么读回来？",
+      "a_zh": "browser_observe 的 read 模式返回带 ref 目标的短行。再次读取只返回变化的部分。"
+    }
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/Quindart-com/opencode-chromium",
+  "status": "active",
+  "added": "2026-12-19"
+}

@@ -1,13 +1,18 @@
 {
   "name": "Safe Docx",
+  "name_zh": "Safe Docx",
   "repo": "https://github.com/usejunior/safe-docx",
-  "summary_en": "Edit a Word or OpenDocument file through the safe-docx MCP server.",
-  "description_en": "The README installs the CLI with npm install --global @usejunior/safe-docx and points the MCP client at that executable. A generated tool reference lives in the repository under packages/docx-mcp. This directory has not run the server.",
+  "summary_en": "Read, search, and edit Word or OpenDocument files, then save a clean or tracked-changes copy.",
+  "summary_zh": "读取、搜索并编辑 Word 或 OpenDocument 文件，再保存干净副本或修订副本。",
+  "description_en": "The README installs the CLI with npm install --global @usejunior/safe-docx and points the MCP client at that executable. The generated tool reference in the repository names read_file, grep, replace_text, insert_paragraph, save, compare_documents, and the tracked-change tools. Edits can keep the rest of the document unchanged and write a clean copy or a tracked-changes copy. JustMCP has not run this server.",
+  "description_zh": "README 用 npm install --global @usejunior/safe-docx 安装 CLI，并让 MCP 客户端指向该可执行文件。仓库里生成的工具参考点名了 read_file、grep、replace_text、insert_paragraph、save、compare_documents，以及修订相关工具。编辑可以保持文档其余部分不变，并写出干净副本或修订副本。本目录没有运行过这个服务器。",
   "categories": [
     "productivity"
   ],
   "tasks": [
-    "edit a document"
+    "edit a document",
+    "search a Word file",
+    "save tracked changes"
   ],
   "transport": "stdio",
   "install": {
@@ -15,9 +20,84 @@
     "command": "safe-docx",
     "args": []
   },
+  "tools": [
+    {
+      "name": "read_file",
+      "description": "Read a DOCX, ODT, or Google Doc, with optional pagination."
+    },
+    {
+      "name": "grep",
+      "description": "Search paragraphs with a regular expression."
+    },
+    {
+      "name": "replace_text",
+      "description": "Replace text in a document paragraph."
+    },
+    {
+      "name": "insert_paragraph",
+      "description": "Insert a paragraph into the open document."
+    },
+    {
+      "name": "save",
+      "description": "Save the edited document."
+    },
+    {
+      "name": "compare_documents",
+      "description": "Compare two documents."
+    },
+    {
+      "name": "accept_changes",
+      "description": "Accept tracked changes."
+    },
+    {
+      "name": "get_document_outline",
+      "description": "Read a compact heading map of a DOCX file."
+    }
+  ],
+  "example_prompts": [
+    "Edit NDA.docx. Change the governing law from New York to Delaware.",
+    "Save a clean copy and a tracked-changes copy. Do not change anything else.",
+    "Search this document for the termination clause and quote the paragraph."
+  ],
+  "example_prompts_zh": [
+    "编辑 NDA.docx，把管辖法律从纽约改成特拉华。",
+    "保存一份干净副本和一份修订副本，其他内容不要改。",
+    "在这份文档里搜索终止条款，并引用该段落。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The MCP client must point at the installed safe-docx executable.",
+    "read_file output is token-limited by default and can be paged.",
+    "Heading outline reads are for DOCX files."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "MCP 客户端必须指向已安装的 safe-docx 可执行文件。",
+    "read_file 默认限制输出长度，并且可以分页。",
+    "标题大纲读取针对 DOCX 文件。"
+  ],
+  "faq": [
+    {
+      "q": "How do I install it?",
+      "a": "npm install --global @usejunior/safe-docx, then point the client at the safe-docx executable.",
+      "q_zh": "怎么安装？",
+      "a_zh": "先 npm install --global @usejunior/safe-docx，再让客户端指向 safe-docx 可执行文件。"
+    },
+    {
+      "q": "Can it keep tracked changes?",
+      "a": "Yes. The README says it can save a clean copy and a tracked-changes copy.",
+      "q_zh": "能保留修订吗？",
+      "a_zh": "能。README 说它可以保存干净副本和修订副本。"
+    },
+    {
+      "q": "Which files can it open?",
+      "a": "The tool reference names DOCX, ODT, and Google Docs for reads. Outline reads are DOCX only.",
+      "q_zh": "能打开哪些文件？",
+      "a_zh": "工具参考写明读取支持 DOCX、ODT 和 Google Docs。大纲读取只支持 DOCX。"
+    }
+  ],
   "license": "Apache-2.0",
   "docs_url": "https://github.com/usejunior/safe-docx",
-  "thin": true,
   "status": "active",
   "added": "2026-12-17"
 }

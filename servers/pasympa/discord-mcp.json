@@ -1,8 +1,11 @@
 {
   "name": "discord-mcp",
+  "name_zh": "discord-mcp",
   "repo": "https://github.com/PaSympa/discord-mcp",
-  "summary_en": "Read and send Discord messages, and manage roles, channels, and events for an allow-listed guild.",
-  "description_en": "The README starts the server with npx -y @pasympa/discord-mcp and passes DISCORD_TOKEN. It targets Node.js 22 or newer. Guild access is limited to the allow-list in the server config.",
+  "summary_en": "Read and send Discord messages, and manage channels, roles, and moderation through a bot token.",
+  "summary_zh": "用机器人令牌读取和发送 Discord 消息，并管理频道、身份组和审核。",
+  "description_en": "The README starts the server with npx -y @pasympa/discord-mcp and DISCORD_TOKEN. Node.js 22 or newer is required. The full tool set is large, so DISCORD_MCP_TOOLSETS can load only the groups a client needs. Named tools include listing guilds and channels, reading and sending messages, and bulk moderation actions. Destructive bulk actions are named in the README and should be confirmed before they run. JustMCP has not run this server.",
+  "description_zh": "README 用 npx -y @pasympa/discord-mcp 和 DISCORD_TOKEN 启动服务器，需要 Node.js 22 或更新。完整工具集很大，所以可以用 DISCORD_MCP_TOOLSETS 只加载客户端需要的分组。点名的工具包括列出服务器和频道、读取和发送消息，以及批量审核动作。README 点名了破坏性的批量动作，运行前应先确认。本目录没有运行过这个服务器。",
   "categories": [
     "social-content"
   ],
@@ -24,13 +27,84 @@
         "name": "DISCORD_TOKEN",
         "secret": true,
         "required": true,
-        "description": "Discord bot token. The README passes it as DISCORD_TOKEN for the bot that reads and sends messages."
+        "description": "Discord bot token. The README passes it as DISCORD_TOKEN."
+      },
+      {
+        "name": "DISCORD_MCP_TOOLSETS",
+        "description": "Optional comma-separated toolset names. Leave unset to load every tool."
       }
     ]
   },
+  "tools": [
+    {
+      "name": "discord_list_guilds",
+      "description": "List guilds the bot can see."
+    },
+    {
+      "name": "discord_list_channels",
+      "description": "List channels in a guild."
+    },
+    {
+      "name": "discord_read_messages",
+      "description": "Read recent messages from a channel."
+    },
+    {
+      "name": "discord_send_message",
+      "description": "Send a message to a channel."
+    },
+    {
+      "name": "discord_bulk_delete_messages",
+      "description": "Delete a set of messages. The README treats this as a destructive action."
+    },
+    {
+      "name": "discord_bulk_ban",
+      "description": "Ban a set of members. The README treats this as a destructive action."
+    }
+  ],
+  "example_prompts": [
+    "List the channels in this Discord server.",
+    "Read the latest messages in the general channel.",
+    "Preview which spam messages a cleanup would delete, then wait for confirmation."
+  ],
+  "example_prompts_zh": [
+    "列出这个 Discord 服务器的频道。",
+    "读取综合频道里最近的消息。",
+    "先预览清理会删掉哪些垃圾消息，然后等确认。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The bot token must be allowed on the guild. Actions run as that bot.",
+    "Loading every tool uses a large context. The README recommends DISCORD_MCP_TOOLSETS.",
+    "Bulk delete, ban, and channel delete cannot be treated as reversible."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "机器人令牌必须被该服务器允许。动作以该机器人身份执行。",
+    "加载全部工具会占用很大上下文。README 建议设置 DISCORD_MCP_TOOLSETS。",
+    "批量删除、封禁和删除频道不能当成可撤销操作。"
+  ],
+  "faq": [
+    {
+      "q": "What token does it need?",
+      "a": "A Discord bot token in DISCORD_TOKEN. The README says the bot must be invited with the permissions the tools use.",
+      "q_zh": "需要什么令牌？",
+      "a_zh": "DISCORD_TOKEN 里的 Discord 机器人令牌。README 说机器人要用工具所需的权限邀请进服务器。"
+    },
+    {
+      "q": "How do I load fewer tools?",
+      "a": "Set DISCORD_MCP_TOOLSETS to the groups you need, such as messages or moderation.",
+      "q_zh": "怎么少加载一些工具？",
+      "a_zh": "把 DISCORD_MCP_TOOLSETS 设成需要的分组，例如 messages 或 moderation。"
+    },
+    {
+      "q": "Can it run over HTTP?",
+      "a": "Yes. The README can start Streamable HTTP with DISCORD_MCP_TRANSPORT=http and a bearer token for remote clients.",
+      "q_zh": "能用 HTTP 运行吗？",
+      "a_zh": "能。README 可以用 DISCORD_MCP_TRANSPORT=http 启动 Streamable HTTP，远程客户端再带 bearer token。"
+    }
+  ],
   "license": "MIT",
   "docs_url": "https://github.com/PaSympa/discord-mcp",
-  "thin": true,
   "status": "active",
   "added": "2026-12-17"
 }
