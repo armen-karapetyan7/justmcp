@@ -1,0 +1,26 @@
+{
+  "name": "Tarkle",
+  "name_zh": "Tarkle",
+  "repo": "https://github.com/tarkleHQ/tarkle-mcp-server",
+  "summary_en": "Find, read, and share business files in a Tarkle workspace from an MCP client.",
+  "summary_zh": "在 MCP 客户端里查找、阅读并分享 Tarkle 工作区中的业务文件。",
+  "description_en": "The README points clients at the hosted Streamable HTTP endpoint and OAuth sign-in. There is no local server to run. JustMCP has not called this server.",
+  "description_zh": "README 让客户端连接托管的 Streamable HTTP 端点并用 OAuth 登录。没有需要在本地运行的服务器。本目录没有调用过这个服务器。",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "search workspace files",
+    "share a file link"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.tarkle.tech/mcp"
+  },
+  "license": "Apache-2.0",
+  "registry_name": "tech.tarkle/tarkle",
+  "docs_url": "https://github.com/tarkleHQ/tarkle-mcp-server",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-19"
+}

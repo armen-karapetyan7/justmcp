@@ -14,6 +14,6 @@
   },
   "registry_name": "app.flashift/mcp-server",
   "thin": true,
-  "status": "active",
+  "status": "deprecated",
   "added": "2026-10-19"
 }

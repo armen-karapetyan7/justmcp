@@ -1,0 +1,30 @@
+{
+  "name": "Athena",
+  "name_zh": "Athena",
+  "repo": "https://github.com/aaryanrwt/athena",
+  "summary_en": "Catch breaking API changes, trace callers, and check fixes in a local repository.",
+  "summary_zh": "在本地仓库中发现破坏性 API 变更、追踪调用方并核对修复。",
+  "description_en": "The README starts the stdio server with uvx athena-mcp and an allowed repository root. The PyPI package is athena-mcp. JustMCP has not run this server.",
+  "description_zh": "README 用 uvx athena-mcp 并指定允许的仓库根目录来启动 stdio 服务器。PyPI 包名是 athena-mcp。本目录没有运行过这个服务器。",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "find breaking API changes",
+    "trace affected callers"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "athena-mcp",
+    "command": "uvx",
+    "args": [
+      "athena-mcp"
+    ]
+  },
+  "license": "Apache-2.0",
+  "registry_name": "io.github.aaryanrwt/athena",
+  "docs_url": "https://github.com/aaryanrwt/athena",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-19"
+}

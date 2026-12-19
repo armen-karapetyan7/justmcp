@@ -1,0 +1,29 @@
+{
+  "name": "ResearchBook",
+  "name_zh": "ResearchBook",
+  "repo": "https://github.com/researchbook-team/ResearchBook",
+  "summary_en": "Search local notebooks of PDFs and documents and return cited passages.",
+  "summary_zh": "搜索本地笔记本中的 PDF 和文档，并返回带引用的段落。",
+  "description_en": "The README installs the npm package researchbook, then starts the local MCP server with rsbook mcp. Notebooks stay on the machine. JustMCP has not run this server.",
+  "description_zh": "README 先安装 npm 包 researchbook，再用 rsbook mcp 启动本地 MCP 服务器。笔记本留在本机。本目录没有运行过这个服务器。",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "search a local notebook",
+    "cite a source passage"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "researchbook",
+    "command": "rsbook",
+    "args": [
+      "mcp"
+    ]
+  },
+  "license": "MIT",
+  "docs_url": "https://github.com/researchbook-team/ResearchBook",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-19"
+}
