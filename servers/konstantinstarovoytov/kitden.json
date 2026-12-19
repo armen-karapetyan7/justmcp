@@ -1,0 +1,33 @@
+{
+  "name": "Kitden",
+  "name_zh": "Kitden",
+  "repo": "https://github.com/KonstantinStarovoytov/kitden",
+  "summary_en": "Read which MCP servers, plugins, and skills Claude Code, Codex, and Cursor load.",
+  "summary_zh": "读取 Claude Code、Codex 和 Cursor 加载了哪些 MCP 服务器、插件和技能。",
+  "description_en": "The README says the MCP server starts with kitden mcp and is published on PyPI. It reads local agent setup and does not change settings unless a person applies a change on the Kitden page. JustMCP has not run this server.",
+  "description_zh": "README 说明 MCP 服务器用 kitden mcp 启动，并发布在 PyPI。它读取本地 Agent 配置，除非有人在 Kitden 页面上应用更改，否则不会改设置。本目录没有运行过这个服务器。",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "list loaded skills",
+    "inspect agent setup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "kitden",
+    "command": "uvx",
+    "args": [
+      "--python",
+      "3.13",
+      "kitden",
+      "mcp"
+    ]
+  },
+  "license": "Apache-2.0",
+  "registry_name": "io.github.KonstantinStarovoytov/kitden",
+  "docs_url": "https://github.com/KonstantinStarovoytov/kitden",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-19"
+}

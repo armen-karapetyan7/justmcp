@@ -1,0 +1,26 @@
+{
+  "name": "Hatamoto",
+  "name_zh": "Hatamoto",
+  "repo": "https://github.com/Zen-Labs-Corp/hatamoto",
+  "summary_en": "Read and publish CMS content through the MCP endpoint on a Hatamoto site.",
+  "summary_zh": "通过 Hatamoto 站点上的 MCP 端点读取并发布 CMS 内容。",
+  "description_en": "The README says Hatamoto is a self-hosted CMS with an MCP server at the site path /mcp. Docker Compose starts the signed release image and Postgres. An agent connects with an API key. JustMCP has not run this server.",
+  "description_zh": "README 说明 Hatamoto 是自托管 CMS，MCP 服务器位于站点路径 /mcp。Docker Compose 启动已签名的发布镜像和 Postgres。Agent 用 API 密钥连接。本目录没有运行过这个服务器。",
+  "categories": [
+    "productivity",
+    "developer-tools"
+  ],
+  "tasks": [
+    "read CMS entries",
+    "publish a CMS page"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "docker": "ghcr.io/zen-labs-corp/hatamoto"
+  },
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/Zen-Labs-Corp/hatamoto",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-19"
+}

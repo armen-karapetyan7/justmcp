@@ -1,0 +1,38 @@
+{
+  "name": "ShowOffer MCP",
+  "name_zh": "ShowOffer MCP",
+  "repo": "https://github.com/4thwithme/showoffer-mcp",
+  "summary_en": "Build a local GitHub report of pull requests, reviews, and time to merge.",
+  "summary_zh": "在本地生成 GitHub 报告，包含拉取请求、评审和合并耗时。",
+  "description_en": "The README starts the stdio server with npx showoffer after a GitHub token is saved with npx showoffer login. The server reads GitHub on the local machine. JustMCP has not run this server.",
+  "description_zh": "README 在用 npx showoffer login 保存 GitHub 令牌后，用 npx showoffer 启动 stdio 服务器。服务器在本机读取 GitHub。本目录没有运行过这个服务器。",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "summarize GitHub reviews",
+    "export a work report"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "showoffer",
+    "command": "npx",
+    "args": [
+      "-y",
+      "showoffer"
+    ],
+    "env": [
+      {
+        "name": "GITHUB_TOKEN",
+        "secret": true,
+        "description": "Optional GitHub token. The README says to use it only in CI; a saved login is the default."
+      }
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.4thwithme/showoffer",
+  "docs_url": "https://github.com/4thwithme/showoffer-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-19"
+}

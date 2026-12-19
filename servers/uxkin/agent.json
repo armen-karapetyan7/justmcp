@@ -1,0 +1,27 @@
+{
+  "name": "UXKIN",
+  "name_zh": "UXKIN",
+  "repo": "https://github.com/uxkin/agent",
+  "summary_en": "Search real app screens, user journeys, and website design systems for UI work.",
+  "summary_zh": "搜索真实应用界面、用户流程和网站设计系统，供界面设计使用。",
+  "description_en": "The README hosts a Streamable HTTP server and says most clients sign in with a UXKIN account. Tools search screens, journeys, and design systems. Searching needs a UXKIN plan. JustMCP has not run this server.",
+  "description_zh": "README 提供 Streamable HTTP 服务器，并说明多数客户端用 UXKIN 账户登录。工具用于搜索界面、流程和设计系统。搜索需要 UXKIN 方案。本目录没有运行过这个服务器。",
+  "categories": [
+    "search-scraping",
+    "productivity"
+  ],
+  "tasks": [
+    "search UI references",
+    "read a design system"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://uxkin.com/mcp"
+  },
+  "license": "MIT",
+  "registry_name": "io.github.uxkin/uxkin",
+  "docs_url": "https://github.com/uxkin/agent",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-19"
+}

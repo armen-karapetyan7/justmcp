@@ -15,6 +15,6 @@
   },
   "registry_name": "app.rimbra/rimbra",
   "thin": true,
-  "status": "active",
+  "status": "deprecated",
   "added": "2026-10-23"
 }

@@ -1,0 +1,27 @@
+{
+  "name": "Plinth",
+  "name_zh": "Plinth",
+  "repo": "https://github.com/mr0b0t0/plinth",
+  "summary_en": "Publish HTML pages from an agent and control who can open each version.",
+  "summary_zh": "从 Agent 发布 HTML 页面，并控制谁可以打开每个版本。",
+  "description_en": "The MCP docs give the hosted Streamable HTTP endpoint and OAuth sign-in. The same server can run locally with the npm package or in Docker. JustMCP has not run this server.",
+  "description_zh": "MCP 文档给出托管的 Streamable HTTP 端点和 OAuth 登录。同一服务器也可以用 npm 包在本地运行，或用 Docker 运行。本目录没有运行过这个服务器。",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "publish an HTML page",
+    "share a page version"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "npm": "@mr0b0t0/plinth",
+    "url": "https://plinth.aconite.io/mcp"
+  },
+  "license": "MIT",
+  "registry_name": "io.github.mr0b0t0/plinth",
+  "docs_url": "https://github.com/mr0b0t0/plinth",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-19"
+}
