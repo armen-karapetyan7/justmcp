@@ -1,0 +1,115 @@
+{
+  "name": "Auto Ontology MCP",
+  "name_zh": "Auto Ontology MCP",
+  "repo": "https://github.com/gogoymh/auto-ontology-mcp",
+  "summary_en": "Build a local ontology from a database or notes, then check and run read-only SQL against it.",
+  "summary_zh": "从数据库或笔记建立本地本体，再检查并对其运行只读 SQL。",
+  "description_en": "The README starts the server with uvx --from git+https://github.com/gogoymh/auto-ontology-mcp auto-ontology-mcp. The package is not on PyPI. The client model does the language work. The server keeps schema scan, validation, storage, and read-only SQL in local SQLite files under AUTO_ONTOLOGY_HOME. Tools named in the README include scan_datasource, search_ontology, validate_sql, run_sql, check_answerable, and export_wiki. run_sql returns at most AUTO_ONTOLOGY_MAX_ROWS rows. JustMCP has not run this server.",
+  "description_zh": "README 用 uvx --from git+https://github.com/gogoymh/auto-ontology-mcp auto-ontology-mcp 启动服务器。这个包不在 PyPI 上。语言工作由客户端模型完成。服务器把结构扫描、校验、存储和只读 SQL 放在 AUTO_ONTOLOGY_HOME 下的本地 SQLite 文件里。README 点名的工具包括 scan_datasource、search_ontology、validate_sql、run_sql、check_answerable 和 export_wiki。run_sql 最多返回 AUTO_ONTOLOGY_MAX_ROWS 行。本目录没有运行过这个服务器。",
+  "categories": [
+    "databases-analytics",
+    "research-knowledge"
+  ],
+  "tasks": [
+    "scan a database schema",
+    "validate a SQL query",
+    "search a knowledge store"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "uvx",
+    "args": [
+      "--from",
+      "git+https://github.com/gogoymh/auto-ontology-mcp",
+      "auto-ontology-mcp"
+    ],
+    "env": [
+      {
+        "name": "AUTO_ONTOLOGY_HOME",
+        "default": "~/.auto-ontology-mcp",
+        "description": "Folder for the ontology store, knowledge store, and demo database."
+      },
+      {
+        "name": "AUTO_ONTOLOGY_MAX_ROWS",
+        "default": "500",
+        "description": "Upper bound on rows run_sql returns."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "scan_datasource",
+      "description": "Scan a connected database or file source and record schema changes.",
+      "description_zh": "扫描已连接的数据库或文件源，并记录结构变化。"
+    },
+    {
+      "name": "search_ontology",
+      "description": "Search terms and knowledge in the local store.",
+      "description_zh": "在本地存储中搜索术语和知识。"
+    },
+    {
+      "name": "check_answerable",
+      "description": "Say whether the ontology can answer a question before SQL is written.",
+      "description_zh": "在写 SQL 之前，判断本体能否回答这个问题。"
+    },
+    {
+      "name": "validate_sql",
+      "description": "Check a read-only query against the ontology, joins, and known pitfalls.",
+      "description_zh": "对照本体、连接关系和已知陷阱，检查一条只读查询。"
+    },
+    {
+      "name": "run_sql",
+      "description": "Run a validated read-only query and return a bounded set of rows.",
+      "description_zh": "运行已校验的只读查询，并返回有上限的行。"
+    },
+    {
+      "name": "export_wiki",
+      "description": "Write the knowledge base out as an Obsidian vault.",
+      "description_zh": "把知识库导出为 Obsidian 库。"
+    }
+  ],
+  "example_prompts": [
+    "Scan the demo datasource and list the tables it found.",
+    "Check whether this question can be answered from the ontology before writing SQL.",
+    "Validate this read-only query, then run it if the check passes."
+  ],
+  "example_prompts_zh": [
+    "扫描演示数据源，并列出它找到的表。",
+    "在写 SQL 之前，先判断这个问题能否由本体回答。",
+    "校验这条只读查询，检查通过后再运行。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The documented install uses uvx from the GitHub repository, not a PyPI package.",
+    "Queries are read-only. The server does not host a model endpoint."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "文档中的安装方式是用 uvx 从 GitHub 仓库安装，不是 PyPI 包。",
+    "查询是只读的。服务器不托管模型接口。"
+  ],
+  "faq": [
+    {
+      "q": "What starts the server?",
+      "a": "uvx --from git+https://github.com/gogoymh/auto-ontology-mcp auto-ontology-mcp. uv must already be installed.",
+      "q_zh": "怎么启动服务器？",
+      "a_zh": "uvx --from git+https://github.com/gogoymh/auto-ontology-mcp auto-ontology-mcp。需要先安装 uv。"
+    },
+    {
+      "q": "Where is the store kept?",
+      "a": "Under AUTO_ONTOLOGY_HOME, which defaults to ~/.auto-ontology-mcp.",
+      "q_zh": "存储放在哪里？",
+      "a_zh": "放在 AUTO_ONTOLOGY_HOME 下，默认是 ~/.auto-ontology-mcp。"
+    },
+    {
+      "q": "Does the server call a model API?",
+      "a": "No. The README says the client model does the language steps, and the server keeps the deterministic work.",
+      "q_zh": "服务器会调用模型 API 吗？",
+      "a_zh": "不会。README 说语言步骤由客户端模型完成，服务器负责确定性工作。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/gogoymh/auto-ontology-mcp",
+  "status": "active",
+  "added": "2026-12-20"
+}

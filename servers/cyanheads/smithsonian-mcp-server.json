@@ -1,24 +1,114 @@
 {
   "name": "Smithsonian Open Access",
+  "name_zh": "Smithsonian Open Access",
   "repo": "https://github.com/cyanheads/smithsonian-mcp-server",
-  "summary_en": "Search Smithsonian Open Access objects, images, and 3D models.",
-  "categories": ["research-knowledge"],
-  "tasks": ["search museum records"],
+  "summary_en": "Search Smithsonian Open Access objects and return catalog records, CC0 images, and 3D models.",
+  "summary_zh": "检索 Smithsonian Open Access 藏品，并返回目录记录、CC0 图片和 3D 模型。",
+  "description_en": "The listing starts the stdio server with npx -y @cyanheads/smithsonian-mcp-server@latest. A local run needs SMITHSONIAN_API_KEY from api.data.gov. Tools include smithsonian_search_objects, smithsonian_list_terms, smithsonian_get_object, smithsonian_get_media, smithsonian_browse_category, and smithsonian_find_related. get_media returns only CC0 images or 3D packages. An optional SQLite mirror can be pointed at with SMITHSONIAN_MIRROR_PATH. JustMCP has not run this server.",
+  "description_zh": "这条收录用 npx -y @cyanheads/smithsonian-mcp-server@latest 启动 stdio 服务器。本地运行需要来自 api.data.gov 的 SMITHSONIAN_API_KEY。工具包括 smithsonian_search_objects、smithsonian_list_terms、smithsonian_get_object、smithsonian_get_media、smithsonian_browse_category 和 smithsonian_find_related。get_media 只返回 CC0 图片或 3D 包。可选的 SQLite 镜像通过 SMITHSONIAN_MIRROR_PATH 指定。本目录没有运行过这个服务器。",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "search museum records",
+    "fetch a catalog object",
+    "get CC0 museum media"
+  ],
   "transport": "stdio",
   "install": {
     "npm": "@cyanheads/smithsonian-mcp-server",
     "command": "npx",
-    "args": ["-y", "@cyanheads/smithsonian-mcp-server@latest"],
+    "args": [
+      "-y",
+      "@cyanheads/smithsonian-mcp-server@latest"
+    ],
     "env": [
       {
         "name": "SMITHSONIAN_API_KEY",
         "secret": true,
         "required": true,
         "description": "Free api.data.gov key. The README says a local run requires it."
+      },
+      {
+        "name": "SMITHSONIAN_MIRROR_PATH",
+        "description": "Optional SQLite path for the Open Access mirror. Unset turns the mirror off."
       }
     ]
   },
-  "thin": true,
+  "tools": [
+    {
+      "name": "smithsonian_search_objects",
+      "description": "Search Open Access objects by text, with optional museum, type, date, culture, place, and media filters.",
+      "description_zh": "按文本检索 Open Access 藏品，可按博物馆、类型、年代、文化、地点和媒体过滤。"
+    },
+    {
+      "name": "smithsonian_list_terms",
+      "description": "Look up exact filter terms for museum, culture, place, date, media type, and topic.",
+      "description_zh": "查找博物馆、文化、地点、年代、媒体类型和主题的精确过滤词。"
+    },
+    {
+      "name": "smithsonian_get_object",
+      "description": "Fetch catalog metadata for one object by ID.",
+      "description_zh": "按 ID 获取一件藏品的目录元数据。"
+    },
+    {
+      "name": "smithsonian_get_media",
+      "description": "Return an object's CC0 images, or its CC0 3D model packages when media is 3d.",
+      "description_zh": "返回一件藏品的 CC0 图片；media 为 3d 时返回 CC0 三维模型包。"
+    },
+    {
+      "name": "smithsonian_browse_category",
+      "description": "Browse objects in one exact category and return a page plus a museum breakdown.",
+      "description_zh": "在一个精确分类里浏览藏品，返回一页结果和博物馆分布。"
+    },
+    {
+      "name": "smithsonian_find_related",
+      "description": "Find objects related to an anchor by shared culture, named party, topic, and period.",
+      "description_zh": "按共同的文化、相关人物、主题和时期，查找与某件藏品相关的对象。"
+    }
+  ],
+  "example_prompts": [
+    "Search Smithsonian Open Access for CC0 images of lunar samples.",
+    "Look up the exact museum code for the National Air and Space Museum.",
+    "Fetch the catalog record and CC0 images for this object ID."
+  ],
+  "example_prompts_zh": [
+    "在 Smithsonian Open Access 里搜索月球样本的 CC0 图片。",
+    "查出国家航空航天博物馆的精确博物馆代码。",
+    "按这个对象 ID 取出目录记录和 CC0 图片。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "A local run requires SMITHSONIAN_API_KEY.",
+    "get_media returns only CC0 media. Restricted media is not returned."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "本地运行需要 SMITHSONIAN_API_KEY。",
+    "get_media 只返回 CC0 媒体，不返回受限媒体。"
+  ],
+  "faq": [
+    {
+      "q": "What key does a local run need?",
+      "a": "SMITHSONIAN_API_KEY, a free key from api.data.gov. The README says approval is instant.",
+      "q_zh": "本地运行需要什么密钥？",
+      "a_zh": "SMITHSONIAN_API_KEY，来自 api.data.gov 的免费密钥。README 说审批是即时的。"
+    },
+    {
+      "q": "Does a search return restricted images?",
+      "a": "No. smithsonian_get_media returns only CC0 images or CC0 3D packages.",
+      "q_zh": "搜索会返回受限图片吗？",
+      "a_zh": "不会。smithsonian_get_media 只返回 CC0 图片或 CC0 三维模型包。"
+    },
+    {
+      "q": "How do I use an exact filter?",
+      "a": "Call smithsonian_list_terms first, then pass the exact term to search or browse.",
+      "q_zh": "怎样使用精确过滤？",
+      "a_zh": "先调用 smithsonian_list_terms，再把精确词传给搜索或浏览。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/cyanheads/smithsonian-mcp-server",
   "status": "active",
   "added": "2026-12-15"
 }

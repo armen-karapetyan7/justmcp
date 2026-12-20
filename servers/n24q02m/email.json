@@ -1,0 +1,114 @@
+{
+  "name": "Email",
+  "name_zh": "Email",
+  "repo": "https://github.com/n24q02m/email",
+  "summary_en": "Read, search, send, and organize IMAP and SMTP mail across accounts from an MCP client.",
+  "summary_zh": "让 MCP 客户端跨账户读取、搜索、发送和整理 IMAP 与 SMTP 邮件。",
+  "description_en": "The README starts the stdio server with npx --yes @n24q02m/email@latest. Credentials come from EMAIL_CREDENTIALS, EMAIL_USER plus EMAIL_APP_PASSWORD, or an accounts file. The public tools are messages, folders, attachments, config, and help. messages covers search, read, flags, move, archive, trash, draft, reply, and forward. Most providers use an app password. Outlook, Hotmail, and Live use a device-code sign-in. Registry name io.github.n24q02m/email. JustMCP has not run this server.",
+  "description_zh": "README 用 npx --yes @n24q02m/email@latest 启动 stdio 服务器。凭据来自 EMAIL_CREDENTIALS、EMAIL_USER 加 EMAIL_APP_PASSWORD，或账户文件。公开工具是 messages、folders、attachments、config 和 help。messages 覆盖搜索、阅读、标记、移动、归档、删除、草稿、回复和转发。多数服务商使用应用专用密码。Outlook、Hotmail 和 Live 使用设备码登录。注册名是 io.github.n24q02m/email。本目录没有运行过这个服务器。",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "search email",
+    "send email",
+    "organize a mailbox"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@n24q02m/email",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "@n24q02m/email@latest"
+    ],
+    "env": [
+      {
+        "name": "EMAIL_CREDENTIALS",
+        "secret": true,
+        "description": "Mailbox credentials as email:app-password. Separate several accounts with commas."
+      },
+      {
+        "name": "EMAIL_USER",
+        "description": "Single-account email address, used with EMAIL_APP_PASSWORD."
+      },
+      {
+        "name": "EMAIL_APP_PASSWORD",
+        "secret": true,
+        "description": "App password for a single account. Outlook, Hotmail, and Live use the device-code flow instead."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "messages",
+      "description": "Search, read, flag, move, archive, trash, draft, reply to, or forward mail.",
+      "description_zh": "搜索、阅读、标记、移动、归档、删除、起草、回复或转发邮件。"
+    },
+    {
+      "name": "folders",
+      "description": "List mailbox folders or read folder status.",
+      "description_zh": "列出邮箱文件夹或读取文件夹状态。"
+    },
+    {
+      "name": "attachments",
+      "description": "List or download attachments on a message.",
+      "description_zh": "列出或下载一封邮件的附件。"
+    },
+    {
+      "name": "config",
+      "description": "Report credential status, run setup steps, or clear the cache.",
+      "description_zh": "报告凭据状态、执行设置步骤或清除缓存。"
+    },
+    {
+      "name": "help",
+      "description": "Return the full documentation for one tool.",
+      "description_zh": "返回某一个工具的完整说明。"
+    }
+  ],
+  "example_prompts": [
+    "Search unread mail from this sender and show the latest five subjects.",
+    "Read message 4211 and list its attachments.",
+    "Draft a reply to that thread and leave it unsent."
+  ],
+  "example_prompts_zh": [
+    "搜索这位发件人的未读邮件，并列出最近五封的主题。",
+    "阅读编号 4211 的邮件并列出附件。",
+    "给这个会话起草一封回复，先不要发送。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The stdio server exits when no mailbox credentials are set.",
+    "The older send tool was replaced by messages with action new, reply, or forward."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "没有设置邮箱凭据时，stdio 服务器会退出。",
+    "旧的 send 工具已换成 messages，动作为 new、reply 或 forward。"
+  ],
+  "faq": [
+    {
+      "q": "What starts the server?",
+      "a": "npx --yes @n24q02m/email@latest. With no arguments the package starts the stdio MCP server.",
+      "q_zh": "怎么启动服务器？",
+      "a_zh": "npx --yes @n24q02m/email@latest。不带参数时，这个包会启动 stdio MCP 服务器。"
+    },
+    {
+      "q": "How are several mailboxes configured?",
+      "a": "Put comma-separated email:app-password pairs in EMAIL_CREDENTIALS, or list them in the accounts file.",
+      "q_zh": "多个邮箱怎么配置？",
+      "a_zh": "在 EMAIL_CREDENTIALS 里用逗号分隔多组 email:app-password，或写进账户文件。"
+    },
+    {
+      "q": "Does Outlook use an app password?",
+      "a": "No. The README says Outlook, Hotmail, and Live use the bundled device-code sign-in.",
+      "q_zh": "Outlook 用应用专用密码吗？",
+      "a_zh": "不用。README 说 Outlook、Hotmail 和 Live 使用内置的设备码登录。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.n24q02m/email",
+  "docs_url": "https://github.com/n24q02m/email",
+  "status": "active",
+  "added": "2026-12-20"
+}

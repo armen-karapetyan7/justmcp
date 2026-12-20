@@ -1,14 +1,18 @@
 {
   "name": "ScrapeUnblocker",
+  "name_zh": "ScrapeUnblocker",
   "repo": "https://github.com/ScrapeUnblocker/scrapeunblocker-mcp",
-  "summary_en": "Fetch a public page as Markdown or structured JSON through ScrapeUnblocker.",
-  "description_en": "Fetch a public page as Markdown or structured JSON through ScrapeUnblocker. Local clients start it with npx and the package scrapeunblocker-mcp. This directory has not run the server.",
+  "summary_en": "Fetch a public page as Markdown, HTML, or structured JSON with your own ScrapeUnblocker key.",
+  "summary_zh": "用你自己的 ScrapeUnblocker 密钥，把公开页面取成 Markdown、HTML 或结构化 JSON。",
+  "description_en": "The README starts the stdio server with npx -y scrapeunblocker-mcp and reads the API key from SCRAPEUNBLOCKER_KEY. fetch_markdown returns the main page content as Markdown. fetch_html returns rendered HTML. fetch_parsed returns structured JSON. google_search and search_and_read cover search. browse_page, capture_xhr, and screenshot can act on a page and are not read-only when steps change the site. list_plugins and run_plugin call site plugins. Each run is billed like an API request. JustMCP has not run this server.",
+  "description_zh": "README 用 npx -y scrapeunblocker-mcp 启动 stdio 服务器，并从 SCRAPEUNBLOCKER_KEY 读取 API 密钥。fetch_markdown 把页面正文取成 Markdown。fetch_html 返回渲染后的 HTML。fetch_parsed 返回结构化 JSON。google_search 和 search_and_read 用于搜索。browse_page、capture_xhr 和 screenshot 可以操作页面，步骤改动站点时不是只读。list_plugins 和 run_plugin 调用站点插件。每次运行按一次 API 请求计费。本目录没有运行过这个服务器。",
   "categories": [
     "search-scraping"
   ],
   "tasks": [
-    "web search",
-    "page extraction"
+    "fetch a page as markdown",
+    "run a web search",
+    "extract page JSON"
   ],
   "transport": "stdio",
   "install": {
@@ -17,12 +21,103 @@
     "args": [
       "-y",
       "scrapeunblocker-mcp"
+    ],
+    "env": [
+      {
+        "name": "SCRAPEUNBLOCKER_KEY",
+        "secret": true,
+        "required": true,
+        "description": "Your own ScrapeUnblocker API key. The README says the server reads it from this variable."
+      }
     ]
   },
+  "tools": [
+    {
+      "name": "fetch_markdown",
+      "description": "Fetch a page and return the main content as Markdown.",
+      "description_zh": "抓取页面并把正文返回为 Markdown。"
+    },
+    {
+      "name": "fetch_html",
+      "description": "Fetch the rendered HTML of a URL.",
+      "description_zh": "抓取某个地址渲染后的 HTML。"
+    },
+    {
+      "name": "fetch_parsed",
+      "description": "Fetch a page and return structured JSON.",
+      "description_zh": "抓取页面并返回结构化 JSON。"
+    },
+    {
+      "name": "google_search",
+      "description": "Run a Google search and return the results page as JSON.",
+      "description_zh": "做一次 Google 搜索，并把结果页返回为 JSON。"
+    },
+    {
+      "name": "search_and_read",
+      "description": "Search and read the top result pages in one call.",
+      "description_zh": "一次搜索并阅读靠前的结果页。"
+    },
+    {
+      "name": "browse_page",
+      "description": "Run click, type, select, scroll, or wait steps, then return the resulting HTML.",
+      "description_zh": "执行点击、输入、选择、滚动或等待步骤，再返回得到的 HTML。"
+    },
+    {
+      "name": "list_plugins",
+      "description": "List ready-made site plugins and their parameters.",
+      "description_zh": "列出做好的站点插件及其参数。"
+    },
+    {
+      "name": "run_plugin",
+      "description": "Run one site plugin and return its structured JSON.",
+      "description_zh": "运行一个站点插件并返回其结构化 JSON。"
+    }
+  ],
+  "example_prompts": [
+    "Fetch this public article as Markdown.",
+    "Search Google for the official docs of this library and read the top result.",
+    "List the site plugins that can search a product catalog."
+  ],
+  "example_prompts_zh": [
+    "把这篇公开文章取成 Markdown。",
+    "用 Google 搜索这个库的官方文档，并阅读第一条结果。",
+    "列出能搜索商品目录的站点插件。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The server needs your own SCRAPEUNBLOCKER_KEY.",
+    "browse_page, capture_xhr, and screenshot are not read-only when their steps act on the site.",
+    "Each run is billed like an API request."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "服务器需要你自己的 SCRAPEUNBLOCKER_KEY。",
+    "browse_page、capture_xhr 和 screenshot 在步骤操作站点时不是只读。",
+    "每次运行按一次 API 请求计费。"
+  ],
+  "faq": [
+    {
+      "q": "What starts the server?",
+      "a": "npx -y scrapeunblocker-mcp, with SCRAPEUNBLOCKER_KEY set to your own key.",
+      "q_zh": "怎么启动服务器？",
+      "a_zh": "npx -y scrapeunblocker-mcp，并把 SCRAPEUNBLOCKER_KEY 设成你自己的密钥。"
+    },
+    {
+      "q": "Which tool should read a page?",
+      "a": "The README says fetch_markdown is the usual way for a model to read a page. fetch_html returns the rendered HTML.",
+      "q_zh": "读页面该用哪个工具？",
+      "a_zh": "README 说模型读页面通常用 fetch_markdown。fetch_html 返回渲染后的 HTML。"
+    },
+    {
+      "q": "Are all tools read-only?",
+      "a": "No. browse_page acts on the website. capture_xhr and screenshot are not read-only when their steps act on the site.",
+      "q_zh": "所有工具都是只读的吗？",
+      "a_zh": "不是。browse_page 会操作网站。capture_xhr 和 screenshot 在步骤操作站点时也不是只读。"
+    }
+  ],
   "license": "MIT",
   "docs_url": "https://github.com/ScrapeUnblocker/scrapeunblocker-mcp",
-  "thin": true,
+  "registry_name": "com.scrapeunblocker/scrapeunblocker-mcp",
   "status": "active",
-  "added": "2026-12-15",
-  "registry_name": "com.scrapeunblocker/scrapeunblocker-mcp"
+  "added": "2026-12-15"
 }

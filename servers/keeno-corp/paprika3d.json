@@ -1,13 +1,18 @@
 {
   "name": "Paprika3D",
+  "name_zh": "Paprika3D",
   "repo": "https://github.com/Keeno-Corp/paprika3d",
-  "summary_en": "Build and playtest a Three.js game from the agent with Paprika3D.",
-  "description_en": "Build and playtest a Three.js game from the agent with Paprika3D. Local clients start it with npx and the package paprika3d. This directory has not run the server.",
+  "summary_en": "Open, inspect, and playtest a Three.js page from an MCP client with Paprika3D.",
+  "summary_zh": "用 Paprika3D 让 MCP 客户端打开、检查并试玩 Three.js 页面。",
+  "description_en": "The README starts the MCP server with npx -y paprika3d serve. Tools named in the README include open, look, observe, interact, test, feel, eval, perf, and reference. open loads the page. look and observe report what is drawn and which files failed to load. interact presses keys or clicks on exact frames. perf measures frame time against a budget. From version 0.6.0 the README says public MCP builds send daily usage summaries unless DO_NOT_TRACK or PAPRIKA3D_TELEMETRY=0 is set. JustMCP has not run this server.",
+  "description_zh": "README 用 npx -y paprika3d serve 启动 MCP 服务器。README 点名的工具包括 open、look、observe、interact、test、feel、eval、perf 和 reference。open 加载页面。look 和 observe 报告画了什么、哪些文件没加载成功。interact 在指定帧上按键或点击。perf 按预算测量帧时间。README 说从 0.6.0 起，公开 MCP 构建默认发送每日用量摘要，除非设置 DO_NOT_TRACK 或 PAPRIKA3D_TELEMETRY=0。本目录没有运行过这个服务器。",
   "categories": [
     "developer-tools"
   ],
   "tasks": [
-    "developer tools"
+    "playtest a three.js page",
+    "inspect a 3d scene",
+    "measure frame time"
   ],
   "transport": "stdio",
   "install": {
@@ -15,13 +20,100 @@
     "command": "npx",
     "args": [
       "-y",
-      "paprika3d"
+      "paprika3d",
+      "serve"
+    ],
+    "env": [
+      {
+        "name": "PAPRIKA3D_TELEMETRY",
+        "description": "Set to 0 to stop usage summaries, install pings, and send_feedback."
+      },
+      {
+        "name": "DO_NOT_TRACK",
+        "description": "Set to 1 to stop the same telemetry and reports."
+      }
     ]
   },
+  "tools": [
+    {
+      "name": "open",
+      "description": "Load the page and find known API migration issues for its Three.js release.",
+      "description_zh": "加载页面，并找出该 Three.js 版本已知的 API 迁移问题。"
+    },
+    {
+      "name": "look",
+      "description": "See what is on screen, what never appears, and which files failed to load.",
+      "description_zh": "查看屏幕上有什么、什么始终没出现，以及哪些文件加载失败。"
+    },
+    {
+      "name": "observe",
+      "description": "Watch the running page and report what is drawn.",
+      "description_zh": "观察正在运行的页面，并报告实际画出来的内容。"
+    },
+    {
+      "name": "interact",
+      "description": "Press keys, click, touch, or scroll on exact frames and read the state after.",
+      "description_zh": "在指定帧上按键、点击、触摸或滚动，并读取之后的状态。"
+    },
+    {
+      "name": "test",
+      "description": "Keep a play as a check and rerun checks after each edit.",
+      "description_zh": "把一次试玩存成检查，并在每次修改后重跑。"
+    },
+    {
+      "name": "perf",
+      "description": "Measure frame time against a budget and what costs it.",
+      "description_zh": "按预算测量帧时间，并指出耗时来源。"
+    },
+    {
+      "name": "reference",
+      "description": "Compare the page with a picture it should match.",
+      "description_zh": "把页面和它应当匹配的图片做对比。"
+    }
+  ],
+  "example_prompts": [
+    "Open the local Three.js page and tell me what is actually drawn.",
+    "Play the game for a few seconds and report whether the coin can be picked up.",
+    "Measure frame time on this page and name the expensive step."
+  ],
+  "example_prompts_zh": [
+    "打开本地 Three.js 页面，告诉我实际画出来的是什么。",
+    "试玩几秒，报告金币能不能捡起来。",
+    "测量这个页面的帧时间，并指出耗时的步骤。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The MCP start command in the README is npx -y paprika3d serve.",
+    "From 0.6.0, daily usage summaries are on unless telemetry is turned off."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "README 里的 MCP 启动命令是 npx -y paprika3d serve。",
+    "从 0.6.0 起，除非关掉遥测，每日用量摘要默认开启。"
+  ],
+  "faq": [
+    {
+      "q": "What starts the MCP server?",
+      "a": "npx -y paprika3d serve. The README uses that command for Cursor, Codex, and other clients.",
+      "q_zh": "怎么启动 MCP 服务器？",
+      "a_zh": "npx -y paprika3d serve。README 对 Cursor、Codex 和其他客户端都用这条命令。"
+    },
+    {
+      "q": "How does an agent see the canvas?",
+      "a": "open loads the page, then look or observe reports what is drawn, not only a screenshot.",
+      "q_zh": "Agent 怎样看到画布？",
+      "a_zh": "open 加载页面，然后 look 或 observe 报告实际画出来的内容，而不只是一张截图。"
+    },
+    {
+      "q": "How do I turn telemetry off?",
+      "a": "Set DO_NOT_TRACK=1 or PAPRIKA3D_TELEMETRY=0 before the server starts.",
+      "q_zh": "怎样关掉遥测？",
+      "a_zh": "在服务器启动前设置 DO_NOT_TRACK=1 或 PAPRIKA3D_TELEMETRY=0。"
+    }
+  ],
   "license": "Apache-2.0",
   "docs_url": "https://github.com/Keeno-Corp/paprika3d",
-  "thin": true,
+  "registry_name": "io.github.Keeno-Corp/paprika3d",
   "status": "active",
-  "added": "2026-12-15",
-  "registry_name": "io.github.Keeno-Corp/paprika3d"
+  "added": "2026-12-15"
 }

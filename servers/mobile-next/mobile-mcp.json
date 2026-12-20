@@ -44,51 +44,63 @@
   "tools": [
     {
       "name": "mobile_list_available_devices",
-      "description": "List simulators, emulators, and real devices the server can see."
+      "description": "List simulators, emulators, and real devices the server can see.",
+      "description_zh": "列出服务器能看到的模拟器、仿真器和真机。"
     },
     {
       "name": "mobile_list_elements_on_screen",
-      "description": "List UI elements with coordinates and properties."
+      "description": "List UI elements with coordinates and properties.",
+      "description_zh": "列出屏幕上的界面元素及其坐标和属性。"
     },
     {
       "name": "mobile_take_screenshot",
-      "description": "Take a screenshot, optionally clipped to a region."
+      "description": "Take a screenshot, optionally clipped to a region.",
+      "description_zh": "截屏，可只截一块区域。"
     },
     {
       "name": "mobile_click_on_screen_at_coordinates",
-      "description": "Click at x,y or on an element by its ref."
+      "description": "Click at x,y or on an element by its ref.",
+      "description_zh": "按坐标或元素 ref 点击。"
     },
     {
       "name": "mobile_type_keys",
-      "description": "Type text into the focused element, with optional submit."
+      "description": "Type text into the focused element, with optional submit.",
+      "description_zh": "向当前焦点输入文字，可选提交。"
     },
     {
       "name": "mobile_launch_app",
-      "description": "Launch an app by package name, with optional locale, arguments, and iOS environment variables."
+      "description": "Launch an app by package name, with optional locale, arguments, and iOS environment variables.",
+      "description_zh": "按包名启动应用，可选语言、参数和 iOS 环境变量。"
     },
     {
       "name": "mobile_list_apps",
-      "description": "List installed apps on the device."
+      "description": "List installed apps on the device.",
+      "description_zh": "列出设备上已安装的应用。"
     },
     {
       "name": "mobile_open_url",
-      "description": "Open an http or https URL in the device browser."
+      "description": "Open an http or https URL in the device browser.",
+      "description_zh": "在设备浏览器里打开 http 或 https 地址。"
     },
     {
       "name": "mobile_press_button",
-      "description": "Press a device button such as HOME, BACK, or ENTER."
+      "description": "Press a device button such as HOME, BACK, or ENTER.",
+      "description_zh": "按下 HOME、BACK 或 ENTER 等设备按键。"
     },
     {
       "name": "mobile_get_device_logs",
-      "description": "Collect live device logs: logcat on Android, unified log on iOS."
+      "description": "Collect live device logs: logcat on Android, unified log on iOS.",
+      "description_zh": "收集设备日志：Android 用 logcat，iOS 用统一日志。"
     },
     {
       "name": "mobile_allocate_remote_device",
-      "description": "Reserve a physical cloud device. Login uses mobile_login_to_cloud_provider first."
+      "description": "Reserve a physical cloud device. Login uses mobile_login_to_cloud_provider first.",
+      "description_zh": "预留一台云端真机。需先用 mobile_login_to_cloud_provider 登录。"
     },
     {
       "name": "mobile_batch_commands",
-      "description": "Run several tools in one call, with optional delay steps."
+      "description": "Run several tools in one call, with optional delay steps.",
+      "description_zh": "一次调用多个工具，步骤之间可加延迟。"
     }
   ],
   "example_prompts": [
@@ -99,15 +111,21 @@
   "faq": [
     {
       "q": "Which devices does one install drive?",
-      "a": "The README says the same tools work on iOS simulators, Android emulators, and real devices. Real devices need the platform tools and drivers. iOS simulators need Xcode command line tools."
+      "a": "The README says the same tools work on iOS simulators, Android emulators, and real devices. Real devices need the platform tools and drivers. iOS simulators need Xcode command line tools.",
+      "q_zh": "一套安装能驱动哪些设备？",
+      "a_zh": "README 说同一组工具可用于 iOS 模拟器、Android 模拟器和真机。真机需要对应平台工具和驱动。iOS 模拟器需要 Xcode 命令行工具。"
     },
     {
       "q": "How do I require a token on HTTP?",
-      "a": "Start with --listen and set MOBILEMCP_AUTH. Every request must then send Authorization: Bearer with that value. When the variable is unset, the server accepts unauthenticated connections and logs a warning."
+      "a": "Start with --listen and set MOBILEMCP_AUTH. Every request must then send Authorization: Bearer with that value. When the variable is unset, the server accepts unauthenticated connections and logs a warning.",
+      "q_zh": "HTTP 怎样要求令牌？",
+      "a_zh": "用 --listen 启动并设置 MOBILEMCP_AUTH。之后每个请求都要带 Authorization: Bearer 和该值。未设置时，服务器接受未认证连接并写一条警告。"
     },
     {
       "q": "Can mobile_open_url open any scheme?",
-      "a": "No. Non-standard schemes stay blocked unless MOBILEMCP_ALLOW_UNSAFE_URLS is set to 1."
+      "a": "No. Non-standard schemes stay blocked unless MOBILEMCP_ALLOW_UNSAFE_URLS is set to 1.",
+      "q_zh": "mobile_open_url 能打开任意协议吗？",
+      "a_zh": "不能。非标准协议默认拦截，除非把 MOBILEMCP_ALLOW_UNSAFE_URLS 设为 1。"
     }
   ],
   "limits_en": [
@@ -115,5 +133,17 @@
     "Anonymous telemetry is on unless MOBILEMCP_DISABLE_TELEMETRY or DO_NOT_TRACK is set.",
     "Cloud device tools need a separate login to the cloud provider named in the README."
   ],
-  "thin": true
+  "name_zh": "mobile-mcp",
+  "summary_zh": "用同一套工具，让 MCP 客户端操作 iOS 和 Android 设备。",
+  "description_zh": "README 用 npx @mobilenext/mobile-mcp 启动 stdio 服务器。装好 Xcode 或 Android SDK 后，同一组工具可用于 iOS 模拟器、Android 模拟器和真机。Streamable HTTP 是 npx @mobilenext/mobile-mcp@latest --listen 3000，客户端再向该端口的 /mcp 发请求。绑到 localhost 以外时应设置 MOBILEMCP_AUTH，让每个请求带 Authorization: Bearer。README 说旧的 /mcp SSE 流程已去掉，客户端必须用 Streamable HTTP。本目录没有运行过这个服务器。",
+  "example_prompts_zh": [
+    "列出已启动的模拟器和第一台的屏幕尺寸。",
+    "打开设置应用并截一张屏。",
+    "列出屏幕上的元素，并点击标着 Continue 的那个。"
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "除非设置 MOBILEMCP_DISABLE_TELEMETRY 或 DO_NOT_TRACK，否则匿名遥测是开着的。",
+    "云端设备工具需要先登录 README 里写的云服务商。"
+  ]
 }

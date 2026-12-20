@@ -12724,5 +12724,97 @@
     "updated": "2026-12-19T10:58:03Z",
     "added": "2026-12-19",
     "indexable": false
+  },
+  {
+    "slug": "azure-diagnostics",
+    "name": "Azure diagnostics",
+    "group": "development",
+    "summary_en": "Diagnose Azure production failures from resource health, logs, and a service-specific checklist.",
+    "summary_zh": "根据资源健康状态、日志和分服务清单，诊断 Azure 生产故障。",
+    "author": "Microsoft",
+    "repo": "https://github.com/microsoft/azure-skills",
+    "path": "skills/azure-diagnostics/SKILL.md",
+    "source_url": "https://github.com/microsoft/azure-skills/blob/main/skills/azure-diagnostics/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/microsoft/azure-skills/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/azure-diagnostics\ngit clone --depth 1 https://github.com/microsoft/azure-skills.git /tmp/azure-skills\ncp -R /tmp/azure-skills/skills/azure-diagnostics ~/.claude/skills/azure-diagnostics\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "references/",
+      "scripts/",
+      "troubleshooting/"
+    ],
+    "install_command": "npx skills add https://github.com/microsoft/azure-skills/tree/main/skills/azure-diagnostics",
+    "updated": "2026-11-20T17:30:29Z",
+    "added": "2026-12-20",
+    "logo_source": "https://github.com/microsoft.png?size=128"
+  },
+  {
+    "slug": "hyperframes-cli",
+    "name": "HyperFrames CLI",
+    "group": "design",
+    "summary_en": "Scaffold, check, preview, and render a HyperFrames video from the HyperFrames CLI.",
+    "summary_zh": "用 HyperFrames 命令行脚手架、检查、预览并渲染 HyperFrames 视频。",
+    "author": "heygen-com",
+    "repo": "https://github.com/heygen-com/hyperframes",
+    "path": "skills/hyperframes-cli/SKILL.md",
+    "source_url": "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes-cli/SKILL.md",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/heygen-com/hyperframes/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/hyperframes-cli\ngit clone --depth 1 https://github.com/heygen-com/hyperframes.git /tmp/hyperframes\ncp -R /tmp/hyperframes/skills/hyperframes-cli ~/.claude/skills/hyperframes-cli\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "references/"
+    ],
+    "install_command": "npx skills add https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes-cli",
+    "updated": "2026-12-09T14:45:58Z",
+    "added": "2026-12-20",
+    "logo_source": "https://github.com/heygen-com.png?size=128"
+  },
+  {
+    "slug": "find-root-cause",
+    "name": "Find root cause",
+    "group": "practice",
+    "summary_en": "Reproduce a failure, trace it to the line where it starts, and prove one cause before changing code.",
+    "summary_zh": "先复现故障，追到它开始的那一行，证明一个原因之后再改代码。",
+    "author": "Heyvhuang",
+    "repo": "https://github.com/Heyvhuang/copybook-skills",
+    "path": "plugins/copybook-skills/skills/find-root-cause/SKILL.md",
+    "source_url": "https://github.com/Heyvhuang/copybook-skills/blob/main/plugins/copybook-skills/skills/find-root-cause/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/Heyvhuang/copybook-skills/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/find-root-cause\ngit clone --depth 1 https://github.com/Heyvhuang/copybook-skills.git /tmp/copybook-skills\ncp -R /tmp/copybook-skills/plugins/copybook-skills/skills/find-root-cause ~/.claude/skills/find-root-cause\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "CHANGES.md",
+      "LICENSE",
+      "README.md",
+      "SKILL.md",
+      "example.md"
+    ],
+    "install_command": "npx skills add https://github.com/Heyvhuang/copybook-skills/tree/main/plugins/copybook-skills/skills/find-root-cause",
+    "updated": "2026-12-06T10:13:16Z",
+    "added": "2026-12-20",
+    "logo_source": "https://github.com/Heyvhuang.png?size=128"
+  },
+  {
+    "slug": "post-writer",
+    "name": "Post writer",
+    "group": "design",
+    "summary_en": "Draft a social post with a hook, body, and call to action sized for the target platform.",
+    "summary_zh": "按目标平台起草一条带开头、正文和行动号召的社交帖子。",
+    "author": "blotato",
+    "repo": "https://github.com/blotato/contentskills",
+    "path": "skills/post-writer/SKILL.md",
+    "source_url": "https://github.com/blotato/contentskills/blob/main/skills/post-writer/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/blotato/contentskills/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/post-writer\ngit clone --depth 1 https://github.com/blotato/contentskills.git /tmp/contentskills\ncp -R /tmp/contentskills/skills/post-writer ~/.claude/skills/post-writer\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/blotato/contentskills/tree/main/skills/post-writer",
+    "updated": "2026-12-04T04:59:13Z",
+    "added": "2026-12-20",
+    "logo_source": "https://github.com/blotato.png?size=128"
   }
 ]

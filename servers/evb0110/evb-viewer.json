@@ -1,0 +1,109 @@
+{
+  "name": "EVB Viewer",
+  "name_zh": "EVB Viewer",
+  "repo": "https://github.com/evb0110/evb-viewer",
+  "summary_en": "Read, search, and operate an open scanned document in the EVB Viewer desktop app over local MCP.",
+  "summary_zh": "通过本地 MCP，在 EVB Viewer 桌面应用里阅读、搜索并操作已打开的扫描文档。",
+  "description_en": "The desktop app can expose the open document on loopback after external MCP is turned on in Settings. The packaged app listens on port 38671 and requires a bearer token. Clients that speak stdio use scripts/evb-mcp-proxy.mjs with --url pointing at that local server. The docs describe 15 tools in workspace, reading, search, document structure, and capability groups. The browser build does not run the MCP server. JustMCP has not run this server.",
+  "description_zh": "在设置里打开外部 MCP 后，桌面应用可以在本机回环地址上暴露已打开的文档。正式版应用监听 38671 端口，并要求 bearer 令牌。只支持 stdio 的客户端使用 scripts/evb-mcp-proxy.mjs，并用 --url 指向该本地服务器。文档描述了工作区、阅读、搜索、文档结构和能力五组共 15 个工具。浏览器版本不运行 MCP 服务器。本目录没有运行过这个服务器。",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "read a scanned document",
+    "search OCR text",
+    "annotate a PDF"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "node",
+    "args": [
+      "scripts/evb-mcp-proxy.mjs"
+    ],
+    "env": [
+      {
+        "name": "EVB_MCP_TOKEN",
+        "secret": true,
+        "required": true,
+        "description": "Bearer token created by the desktop app, or the value set before launch."
+      },
+      {
+        "name": "EVB_MCP_PORT",
+        "description": "Override the packaged app port. The default is 38671."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "workspace tools",
+      "description": "List open documents, snapshot panes and tabs, activate a tab, and go to a page.",
+      "description_zh": "列出已打开的文档、查看窗格和标签、激活标签并跳到某一页。"
+    },
+    {
+      "name": "reading tools",
+      "description": "Read pages and page text, inspect text coverage, and read the table of contents.",
+      "description_zh": "阅读页面和页面文字，检查文字覆盖情况，并读取目录。"
+    },
+    {
+      "name": "search tools",
+      "description": "Search one document, the open document, or the current PDF.",
+      "description_zh": "搜索一份文档、当前打开的文档或当前 PDF。"
+    },
+    {
+      "name": "structure tools",
+      "description": "Work with annotations, notes, bookmarks, page labels, and verified bookmarks.",
+      "description_zh": "处理批注、笔记、书签、页码标签和已核验的书签。"
+    },
+    {
+      "name": "capability tools",
+      "description": "List and describe semantic actions, run one, and poll a long job.",
+      "description_zh": "列出并说明语义操作，执行其中一项，并查询长任务进度。"
+    }
+  ],
+  "example_prompts": [
+    "List the documents open in EVB Viewer and go to page 12 of the current one.",
+    "Search the open scan for this term and quote the matching lines.",
+    "Read the table of contents and say whether the OCR text layer is thin on page 3."
+  ],
+  "example_prompts_zh": [
+    "列出 EVB Viewer 里打开的文档，并跳到当前文档的第 12 页。",
+    "在打开的扫描件里搜索这个词，并引用匹配的句子。",
+    "读取目录，并说明第 3 页的 OCR 文字层是否偏少。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "External MCP is off until it is turned on in the desktop app Settings.",
+    "The browser build does not run the MCP server.",
+    "The proxy command is run from a clone of the repository."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "外部 MCP 默认关闭，要在桌面应用设置里打开。",
+    "浏览器版本不运行 MCP 服务器。",
+    "代理命令需要在仓库克隆目录中运行。"
+  ],
+  "faq": [
+    {
+      "q": "How does a client connect?",
+      "a": "Turn on external MCP in the desktop app, then point a stdio client at the proxy script with the packaged-app port and EVB_MCP_TOKEN set.",
+      "q_zh": "客户端怎么连接？",
+      "a_zh": "在桌面应用里打开外部 MCP，然后让 stdio 客户端带上正式版端口运行代理脚本，并设置 EVB_MCP_TOKEN。"
+    },
+    {
+      "q": "Does the web app expose MCP?",
+      "a": "No. The README says the assistant and local MCP server require the desktop app.",
+      "q_zh": "网页版会提供 MCP 吗？",
+      "a_zh": "不会。README 说助手和本地 MCP 服务器需要桌面应用。"
+    },
+    {
+      "q": "Where does the token come from?",
+      "a": "The app creates it on first start and keeps it in its user data folder. EVB_MCP_TOKEN can set the value before launch.",
+      "q_zh": "令牌从哪里来？",
+      "a_zh": "应用首次启动时生成，并保存在用户数据目录。也可以在启动前用 EVB_MCP_TOKEN 指定。"
+    }
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/evb0110/evb-viewer",
+  "status": "active",
+  "added": "2026-12-20"
+}

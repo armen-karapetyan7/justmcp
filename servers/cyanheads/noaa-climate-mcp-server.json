@@ -1,0 +1,120 @@
+{
+  "name": "NOAA Climate",
+  "name_zh": "NOAA Climate",
+  "repo": "https://github.com/cyanheads/noaa-climate-mcp-server",
+  "summary_en": "Search NOAA climate stations and fetch historical weather observations, normals, and storm records.",
+  "summary_zh": "检索 NOAA 气候站点，并获取历史天气观测、常年值和风暴记录。",
+  "description_en": "The README starts the stdio server with npx -y @cyanheads/noaa-climate-mcp-server and NOAA_CDO_TOKEN for Climate Data Online calls. Daily summaries, 1991-2020 normals, Storm Events, and the Billion-Dollar Disasters archive do not need that token. Tools include station search, observation fetch, daily summaries, normals, storm-event search, and disaster costs. noaa_climate_dataframe_drop stays off unless NOAA_ENABLE_DATAFRAME_DROP is true. Registry name io.github.cyanheads/noaa-climate-mcp-server. JustMCP has not run this server.",
+  "description_zh": "README 用 npx -y @cyanheads/noaa-climate-mcp-server 启动 stdio 服务器，Climate Data Online 调用需要 NOAA_CDO_TOKEN。逐日摘要、1991 至 2020 常年值、Storm Events 和 Billion-Dollar Disasters 档案不需要该令牌。工具包括站点搜索、观测获取、逐日摘要、常年值、风暴事件搜索和灾害损失。除非 NOAA_ENABLE_DATAFRAME_DROP 为 true，否则 noaa_climate_dataframe_drop 保持关闭。注册名是 io.github.cyanheads/noaa-climate-mcp-server。本目录没有运行过这个服务器。",
+  "categories": [
+    "research-knowledge",
+    "databases-analytics"
+  ],
+  "tasks": [
+    "search weather stations",
+    "fetch climate observations",
+    "look up storm events"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@cyanheads/noaa-climate-mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@cyanheads/noaa-climate-mcp-server"
+    ],
+    "env": [
+      {
+        "name": "NOAA_CDO_TOKEN",
+        "secret": true,
+        "description": "NOAA Climate Data Online token. Required for CDO calls. Daily summaries, normals, storm events, and disaster records do not need it."
+      },
+      {
+        "name": "NOAA_ENABLE_DATAFRAME_DROP",
+        "description": "Set true to allow deletion of a staged daily series. Requires DuckDB."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "noaa_climate_find_stations",
+      "description": "Search weather stations by location, bounding box, dataset, and data type.",
+      "description_zh": "按地点、范围框、数据集和数据类型搜索气象站。"
+    },
+    {
+      "name": "noaa_climate_get_station",
+      "description": "Fetch metadata for one station by ID.",
+      "description_zh": "按 ID 获取一个站点的元数据。"
+    },
+    {
+      "name": "noaa_climate_fetch_data",
+      "description": "Fetch historical observation records for a dataset and date range.",
+      "description_zh": "按数据集和日期范围获取历史观测记录。"
+    },
+    {
+      "name": "noaa_climate_get_daily_summaries",
+      "description": "Read multi-year daily observations at one station without a CDO token.",
+      "description_zh": "在没有 CDO 令牌的情况下，读取一个站点多年的逐日观测。"
+    },
+    {
+      "name": "noaa_climate_get_normals",
+      "description": "Read one station's 1991-2020 U.S. Climate Normals.",
+      "description_zh": "读取一个站点 1991 至 2020 年的美国气候常年值。"
+    },
+    {
+      "name": "noaa_climate_search_storm_events",
+      "description": "Search the Storm Events Database for one year.",
+      "description_zh": "在 Storm Events 数据库中搜索某一年的记录。"
+    },
+    {
+      "name": "noaa_climate_get_billion_dollar_disasters",
+      "description": "Query the 1980-2024 billion-dollar disaster archive.",
+      "description_zh": "查询 1980 至 2024 年的重大灾害档案。"
+    }
+  ],
+  "example_prompts": [
+    "Find GHCN stations near this city that record daily precipitation.",
+    "Fetch daily maximum temperature for that station in July 2024.",
+    "List tornado storm events in this state for 2023."
+  ],
+  "example_prompts_zh": [
+    "找出这个城市附近记录逐日降水的 GHCN 站点。",
+    "取出该站点 2024 年 7 月的逐日最高气温。",
+    "列出这个州 2023 年的龙卷风风暴事件。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "Climate Data Online calls need NOAA_CDO_TOKEN.",
+    "Normals and daily summaries take a GHCN-Daily station ID."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "Climate Data Online 调用需要 NOAA_CDO_TOKEN。",
+    "常年值和逐日摘要需要 GHCN-Daily 站点 ID。"
+  ],
+  "faq": [
+    {
+      "q": "What starts the server?",
+      "a": "npx -y @cyanheads/noaa-climate-mcp-server. Set NOAA_CDO_TOKEN when the task uses Climate Data Online.",
+      "q_zh": "怎么启动服务器？",
+      "a_zh": "npx -y @cyanheads/noaa-climate-mcp-server。任务用到 Climate Data Online 时再设置 NOAA_CDO_TOKEN。"
+    },
+    {
+      "q": "Which calls work without a token?",
+      "a": "The README says daily summaries, climate normals, Storm Events, and Billion-Dollar Disasters need no token.",
+      "q_zh": "哪些调用不需要令牌？",
+      "a_zh": "README 说逐日摘要、气候常年值、Storm Events 和 Billion-Dollar Disasters 不需要令牌。"
+    },
+    {
+      "q": "Can the server delete a staged series?",
+      "a": "Only when NOAA_ENABLE_DATAFRAME_DROP is true and DuckDB is enabled.",
+      "q_zh": "服务器能删除已暂存的序列吗？",
+      "a_zh": "只有 NOAA_ENABLE_DATAFRAME_DROP 为 true 且启用了 DuckDB 时才可以。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.cyanheads/noaa-climate-mcp-server",
+  "docs_url": "https://github.com/cyanheads/noaa-climate-mcp-server",
+  "status": "active",
+  "added": "2026-12-20"
+}
