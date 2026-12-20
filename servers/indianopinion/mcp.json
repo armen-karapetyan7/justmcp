@@ -1,0 +1,9 @@
+{
+    "name": "Indian Opinion",
+    "repo": "https://github.com/IndianOpinion/mcp",
+    "summary_en": "Indian news briefs synthesised from 600+ outlets, with corroboration counts and per-outlet framing.",
+    "categories": ["research-knowledge"],
+    "tasks": ["Indian news briefs", "compare outlet framing", "daily digest", "topic alerts"],
+    "transport": "streamable-http",
+    "install": { "url": "https://indianopinion.org/mcp" }
+}
