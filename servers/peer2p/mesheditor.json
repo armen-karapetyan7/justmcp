@@ -1,0 +1,80 @@
+{
+  "name": "Mesh Editor",
+  "name_zh": "Mesh Editor",
+  "repo": "https://github.com/peer2p/mesheditor",
+  "summary_en": "Drive an open Mesh Editor viewport from an MCP client to create and edit a 3D mesh.",
+  "summary_zh": "让 MCP 客户端驱动已打开的 Mesh Editor 视口，创建和编辑三维网格。",
+  "description_en": "The README runs a Docker image that serves the editor on port 8080 and bundles a stdio MCP server. An MCP client starts that server with docker exec -i mesheditor node /app/scripts/mesheditor-mcp-server.js after the container named mesheditor is running. A clone can also start the same script with npm run mcp:server. The live server drives the open browser or desktop viewport, including mesh, node geometry, and node material edits. JustMCP has not run this server.",
+  "description_zh": "README 运行一个 Docker 镜像，在 8080 端口提供编辑器，并内置 stdio MCP 服务器。名为 mesheditor 的容器运行后，MCP 客户端用 docker exec -i mesheditor node /app/scripts/mesheditor-mcp-server.js 启动该服务器。克隆仓库后也可以用 npm run mcp:server 启动同一脚本。这个实时服务器驱动已打开的浏览器或桌面视口，包括网格、节点几何和节点材质编辑。本目录没有运行过这个服务器。",
+  "categories": [
+    "media-food-hobby",
+    "developer-tools"
+  ],
+  "tasks": [
+    "edit a 3d mesh",
+    "drive a modeling viewport"
+  ],
+  "transport": "stdio",
+  "install": {
+    "docker": "ghcr.io/peer2p/mesheditor",
+    "command": "docker",
+    "args": [
+      "exec",
+      "-i",
+      "mesheditor",
+      "node",
+      "/app/scripts/mesheditor-mcp-server.js"
+    ]
+  },
+  "tools": [
+    {
+      "name": "live viewport session",
+      "description": "The README describes a stdio MCP server that drives the open Mesh Editor window. It does not publish a separate tool-name table.",
+      "description_zh": "README 描述了一个驱动已打开 Mesh Editor 窗口的 stdio MCP 服务器。它没有单独公布工具名表。"
+    }
+  ],
+  "example_prompts": [
+    "In the open Mesh Editor viewport, add a cube and frame it in the camera.",
+    "Take a viewport screenshot after the last mesh edit.",
+    "Open the node material graph for the selected object and describe the current nodes."
+  ],
+  "example_prompts_zh": [
+    "在已打开的 Mesh Editor 视口里加一个立方体，并让相机对准它。",
+    "在上一次网格编辑后截一张视口图。",
+    "打开所选对象的节点材质图，并描述当前节点。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The Docker MCP command expects a running container named mesheditor.",
+    "The editor window must already be open for the live server to drive it."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "Docker 的 MCP 命令要求已有名为 mesheditor 的运行中容器。",
+    "实时服务器要驱动编辑器，窗口必须已经打开。"
+  ],
+  "faq": [
+    {
+      "q": "What starts the MCP server?",
+      "a": "With the Docker container running, docker exec -i mesheditor node /app/scripts/mesheditor-mcp-server.js. From a clone, npm run mcp:server.",
+      "q_zh": "怎么启动 MCP 服务器？",
+      "a_zh": "Docker 容器运行后，使用 docker exec -i mesheditor node /app/scripts/mesheditor-mcp-server.js。从克隆仓库启动则用 npm run mcp:server。"
+    },
+    {
+      "q": "Does the npm package mesheditor start MCP?",
+      "a": "The README's MCP instructions use the Docker script or npm run mcp:server, not a bare npx mesheditor command.",
+      "q_zh": "npm 包 mesheditor 会启动 MCP 吗？",
+      "a_zh": "README 的 MCP 说明用的是 Docker 脚本或 npm run mcp:server，不是单独的 npx mesheditor。"
+    },
+    {
+      "q": "What does the live server control?",
+      "a": "An open Mesh Editor window in the browser or the desktop app, including mesh, node geometry, and node material edits.",
+      "q_zh": "实时服务器控制什么？",
+      "a_zh": "浏览器或桌面应用里已打开的 Mesh Editor 窗口，包括网格、节点几何和节点材质编辑。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/peer2p/mesheditor",
+  "status": "active",
+  "added": "2026-12-20"
+}

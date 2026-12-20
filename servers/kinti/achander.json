@@ -1,0 +1,80 @@
+{
+  "name": "Achander",
+  "name_zh": "Achander",
+  "repo": "https://github.com/kinti/achander",
+  "summary_en": "Audit a web page or HTML file for WCAG 2.2 accessibility issues and return remediation notes.",
+  "summary_zh": "检查网页或 HTML 文件的 WCAG 2.2 无障碍问题，并返回修复说明。",
+  "description_en": "The README starts the stdio MCP server with uvx --from a11y-toolkit a11y-toolkit-mcp. The npm launcher is npx -y -p @kinti/a11y-toolkit a11y-toolkit-mcp and needs a local Python 3.9 or newer. The README says the server ships 38 MCP tools. A first check it names is a11y_contrast_pair for two colors. Browser checks need Playwright and Chromium in the same Python environment. Registry name io.github.kinti/a11y-toolkit. JustMCP has not run this server.",
+  "description_zh": "README 用 uvx --from a11y-toolkit a11y-toolkit-mcp 启动 stdio MCP 服务器。npm 启动方式是 npx -y -p @kinti/a11y-toolkit a11y-toolkit-mcp，并需要本机 Python 3.9 或更新版本。README 说服务器提供 38 个 MCP 工具。它点名的第一次检查是对两种颜色调用 a11y_contrast_pair。浏览器检查需要在同一 Python 环境中安装 Playwright 和 Chromium。注册名是 io.github.kinti/a11y-toolkit。本目录没有运行过这个服务器。",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "audit page accessibility",
+    "check color contrast",
+    "review HTML labels"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "a11y-toolkit",
+    "npm": "@kinti/a11y-toolkit",
+    "command": "uvx",
+    "args": [
+      "--from",
+      "a11y-toolkit",
+      "a11y-toolkit-mcp"
+    ]
+  },
+  "tools": [
+    {
+      "name": "a11y_contrast_pair",
+      "description": "Check the contrast ratio of two colors. The README uses #767676 on #ffffff as the first check.",
+      "description_zh": "检查两种颜色的对比度。README 用 #767676 配 #ffffff 作为第一次检查。"
+    }
+  ],
+  "example_prompts": [
+    "Check the contrast of #767676 on #ffffff.",
+    "Audit this public page for missing image alt text and unlabeled form fields.",
+    "Re-audit the same page after the label fix and say what changed."
+  ],
+  "example_prompts_zh": [
+    "检查 #767676 配 #ffffff 的对比度。",
+    "检查这个公开页面是否缺少图片替代文本和未标注的表单字段。",
+    "修好标签后再检查同一页面，并说明有什么变化。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README says automated testing cannot establish full WCAG conformance.",
+    "Rendered browser checks need Playwright and a browser in the same environment."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "README 说自动测试不能证明完全符合 WCAG。",
+    "渲染后的浏览器检查需要同一环境中的 Playwright 和浏览器。"
+  ],
+  "faq": [
+    {
+      "q": "What starts the MCP server?",
+      "a": "uvx --from a11y-toolkit a11y-toolkit-mcp. The npm form is npx -y -p @kinti/a11y-toolkit a11y-toolkit-mcp.",
+      "q_zh": "怎么启动 MCP 服务器？",
+      "a_zh": "uvx --from a11y-toolkit a11y-toolkit-mcp。npm 形式是 npx -y -p @kinti/a11y-toolkit a11y-toolkit-mcp。"
+    },
+    {
+      "q": "What is the first check in the README?",
+      "a": "Call a11y_contrast_pair for #767676 on #ffffff. The expected ratio is 4.54:1.",
+      "q_zh": "README 里的第一次检查是什么？",
+      "a_zh": "对 #767676 配 #ffffff 调用 a11y_contrast_pair。预期对比度是 4.54:1。"
+    },
+    {
+      "q": "Does a passing audit mean WCAG conformance?",
+      "a": "No. The README says automated testing cannot establish full WCAG conformance.",
+      "q_zh": "审计通过是否等于符合 WCAG？",
+      "a_zh": "不是。README 说自动测试不能证明完全符合 WCAG。"
+    }
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.kinti/a11y-toolkit",
+  "docs_url": "https://github.com/kinti/achander",
+  "status": "active",
+  "added": "2026-12-20"
+}

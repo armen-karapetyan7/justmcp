@@ -1,13 +1,18 @@
 {
-  "name": "markdownify-mcp",
+  "name": "Markdownify",
+  "name_zh": "Markdownify",
   "repo": "https://github.com/zcaceres/markdownify-mcp",
-  "summary_en": "Convert local files to Markdown through a local MCP server.",
-  "description_en": "Convert local files to Markdown through a local MCP server. The README starts it with npx and the package mcp-markdownify-server. This directory has not run the server.",
+  "summary_en": "Convert a web page, local file, or public Git repository to Markdown through a local MCP server.",
+  "summary_zh": "通过本地 MCP 服务器，把网页、本地文件或公开 Git 仓库转成 Markdown。",
+  "description_en": "The README starts the stdio server with npx -y mcp-markdownify-server. The default compact toolset is convert-web-url, convert-local-file, convert-git-repo, and get-markdown-file. Pass --toolset=classic or set MCP_TOOLSET=classic to restore the older 11 format-specific tools. Local file tools need an absolute path or a path starting with ~/. MD_ALLOWED_PATHS can bound local reads. HTTP mode fails closed on local file tools unless MD_ALLOWED_PATHS or --allow-unrestricted-paths is set. JustMCP has not run this server.",
+  "description_zh": "README 用 npx -y mcp-markdownify-server 启动 stdio 服务器。默认 compact 工具集是 convert-web-url、convert-local-file、convert-git-repo 和 get-markdown-file。加上 --toolset=classic 或设置 MCP_TOOLSET=classic 可恢复旧的 11 个按格式划分的工具。本地文件工具需要绝对路径或以 ~/ 开头的路径。MD_ALLOWED_PATHS 可限制本地读取。HTTP 模式下，除非设置 MD_ALLOWED_PATHS 或 --allow-unrestricted-paths，本地文件工具会直接拒绝。本目录没有运行过这个服务器。",
   "categories": [
     "productivity"
   ],
   "tasks": [
-    "documents and calendar"
+    "convert a file to markdown",
+    "convert a web page",
+    "read a markdown file"
   ],
   "transport": "stdio",
   "install": {
@@ -16,11 +21,82 @@
     "args": [
       "-y",
       "mcp-markdownify-server"
+    ],
+    "env": [
+      {
+        "name": "MD_ALLOWED_PATHS",
+        "description": "Optional path bound for local file reads. Recommended when the server should not read the whole filesystem."
+      },
+      {
+        "name": "MCP_TOOLSET",
+        "description": "Set to classic to expose the older 11 format-specific tools instead of the default 4-tool compact set."
+      }
     ]
   },
+  "tools": [
+    {
+      "name": "convert-web-url",
+      "description": "Convert a public http or https page, hosted document, YouTube transcript, or Bing results to Markdown.",
+      "description_zh": "把公开的 http 或 https 页面、托管文档、YouTube 字幕或 Bing 结果转成 Markdown。"
+    },
+    {
+      "name": "convert-local-file",
+      "description": "Convert a local file to Markdown. The path must be absolute or start with ~/.",
+      "description_zh": "把本地文件转成 Markdown。路径必须是绝对路径或以 ~/ 开头。"
+    },
+    {
+      "name": "convert-git-repo",
+      "description": "Convert a public Git repository to Markdown, with an optional branch, tag, or commit.",
+      "description_zh": "把公开 Git 仓库转成 Markdown，可选分支、标签或提交。"
+    },
+    {
+      "name": "get-markdown-file",
+      "description": "Return an existing Markdown file verbatim.",
+      "description_zh": "原样返回已有的 Markdown 文件。"
+    }
+  ],
+  "example_prompts": [
+    "Convert this public documentation page to Markdown.",
+    "Convert the PDF at this absolute path to Markdown.",
+    "Read the existing README markdown file and return it unchanged."
+  ],
+  "example_prompts_zh": [
+    "把这个公开文档页转成 Markdown。",
+    "把这个绝对路径上的 PDF 转成 Markdown。",
+    "读取已有的 README Markdown 文件并原样返回。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The default toolset is the four compact tools, not the older 11-tool classic set.",
+    "HTTP mode refuses local file tools unless an allowed-path bound is set."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "默认工具集是四个 compact 工具，不是旧的 11 个 classic 工具。",
+    "HTTP 模式下，除非设置了允许路径，本地文件工具会拒绝执行。"
+  ],
+  "faq": [
+    {
+      "q": "What starts the server?",
+      "a": "npx -y mcp-markdownify-server. The same package also ships the mcp-markdownify CLI.",
+      "q_zh": "怎么启动服务器？",
+      "a_zh": "npx -y mcp-markdownify-server。同一个包也提供 mcp-markdownify 命令行。"
+    },
+    {
+      "q": "Which tools are on by default?",
+      "a": "convert-web-url, convert-local-file, convert-git-repo, and get-markdown-file.",
+      "q_zh": "默认有哪些工具？",
+      "a_zh": "convert-web-url、convert-local-file、convert-git-repo 和 get-markdown-file。"
+    },
+    {
+      "q": "How do I limit local file reads?",
+      "a": "Set MD_ALLOWED_PATHS. In HTTP mode, local file tools stay closed until that bound or --allow-unrestricted-paths is set.",
+      "q_zh": "怎样限制本地文件读取？",
+      "a_zh": "设置 MD_ALLOWED_PATHS。HTTP 模式下，本地文件工具在设置该范围或 --allow-unrestricted-paths 之前保持关闭。"
+    }
+  ],
+  "license": "MIT",
   "docs_url": "https://github.com/zcaceres/markdownify-mcp",
   "status": "active",
-  "added": "2026-12-16",
-  "license": "MIT",
-  "thin": true
+  "added": "2026-12-16"
 }

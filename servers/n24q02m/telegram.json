@@ -1,0 +1,124 @@
+{
+  "name": "Telegram",
+  "name_zh": "Telegram",
+  "repo": "https://github.com/n24q02m/telegram",
+  "summary_en": "Read and send Telegram messages, chats, media, and contacts in bot mode or user-account mode.",
+  "summary_zh": "在机器人模式或用户账户模式下，读取和发送 Telegram 消息、会话、媒体和联系人。",
+  "description_en": "The README starts bot mode with uvx --python 3.14 n24q02m-telegram@latest and TELEGRAM_BOT_TOKEN. User mode signs in with telegram auth and a phone number. The six tools are message, chat, media, contact, config, and help. contact works in user mode only. Without credentials the stdio server prints setup instructions and exits. Registry name io.github.n24q02m/telegram. PyPI package n24q02m-telegram. JustMCP has not run this server.",
+  "description_zh": "README 用 uvx --python 3.14 n24q02m-telegram@latest 和 TELEGRAM_BOT_TOKEN 启动机器人模式。用户模式通过 telegram auth 和手机号登录。六个工具是 message、chat、media、contact、config 和 help。contact 只在用户模式可用。没有凭据时，stdio 服务器会打印设置说明并退出。注册名是 io.github.n24q02m/telegram。PyPI 包名是 n24q02m-telegram。本目录没有运行过这个服务器。",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "send a telegram message",
+    "list telegram chats",
+    "download telegram media"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "n24q02m-telegram",
+    "command": "uvx",
+    "args": [
+      "--python",
+      "3.14",
+      "n24q02m-telegram@latest"
+    ],
+    "env": [
+      {
+        "name": "TELEGRAM_BOT_TOKEN",
+        "secret": true,
+        "description": "Bot token from BotFather for bot mode."
+      },
+      {
+        "name": "TELEGRAM_PHONE",
+        "description": "Phone number in +country form for user mode, or save it once with telegram auth."
+      },
+      {
+        "name": "TELEGRAM_API_ID",
+        "description": "Optional Telegram API ID that overrides the bundled public pair."
+      },
+      {
+        "name": "TELEGRAM_API_HASH",
+        "secret": true,
+        "description": "Optional Telegram API hash that overrides the bundled public pair."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "message",
+      "description": "Send, edit, delete, forward, pin, react, search, schedule, or draft a message, and read history.",
+      "description_zh": "发送、编辑、删除、转发、置顶、回应、搜索、定时或起草消息，并阅读历史。"
+    },
+    {
+      "name": "chat",
+      "description": "List and manage chats, groups, channels, members, admin actions, and forum topics.",
+      "description_zh": "列出并管理会话、群组、频道、成员、管理操作和论坛主题。"
+    },
+    {
+      "name": "media",
+      "description": "Send a photo, file, voice note, or video, or download media from a message.",
+      "description_zh": "发送图片、文件、语音或视频，或从消息下载媒体。"
+    },
+    {
+      "name": "contact",
+      "description": "List, search, add, or block contacts. The README limits this tool to user mode.",
+      "description_zh": "列出、搜索、添加或屏蔽联系人。README 把这个工具限制在用户模式。"
+    },
+    {
+      "name": "config",
+      "description": "Read server status, change runtime settings, or clear the cache.",
+      "description_zh": "读取服务器状态、修改运行设置或清除缓存。"
+    },
+    {
+      "name": "help",
+      "description": "Return the full documentation for one topic.",
+      "description_zh": "返回某一个主题的完整说明。"
+    }
+  ],
+  "example_prompts": [
+    "List the chats this bot can see and open the latest message in the first one.",
+    "Send a short reply in that chat.",
+    "Download the photo attached to the latest message."
+  ],
+  "example_prompts_zh": [
+    "列出这个机器人能看到的会话，并打开第一个会话的最新消息。",
+    "在那个会话里发一条简短回复。",
+    "下载最新消息附带的图片。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The stdio server exits when neither a bot token nor a saved user login is present.",
+    "The contact tool is user mode only."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "既没有机器人令牌、也没有已保存的用户登录时，stdio 服务器会退出。",
+    "contact 工具只在用户模式可用。"
+  ],
+  "faq": [
+    {
+      "q": "What starts bot mode?",
+      "a": "uvx --python 3.14 n24q02m-telegram@latest, with TELEGRAM_BOT_TOKEN set or saved by telegram auth.",
+      "q_zh": "机器人模式怎么启动？",
+      "a_zh": "uvx --python 3.14 n24q02m-telegram@latest，并设置 TELEGRAM_BOT_TOKEN，或先用 telegram auth 保存。"
+    },
+    {
+      "q": "How does user mode sign in?",
+      "a": "Run telegram auth with a phone number. Telegram sends a one-time code, and a two-factor password is asked for if the account has one.",
+      "q_zh": "用户模式怎么登录？",
+      "a_zh": "用手机号运行 telegram auth。Telegram 会发送一次性验证码；如果账户开了两步验证，还会询问密码。"
+    },
+    {
+      "q": "Which tool manages contacts?",
+      "a": "contact, and only in user mode.",
+      "q_zh": "哪个工具管理联系人？",
+      "a_zh": "contact，并且只在用户模式可用。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.n24q02m/telegram",
+  "docs_url": "https://github.com/n24q02m/telegram",
+  "status": "active",
+  "added": "2026-12-20"
+}

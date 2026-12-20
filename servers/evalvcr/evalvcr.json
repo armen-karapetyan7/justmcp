@@ -2,16 +2,17 @@
   "name": "evalvcr",
   "name_zh": "evalvcr",
   "repo": "https://github.com/evalvcr/evalvcr",
-  "summary_en": "Inspect and scrub-check local evalvcr cassettes over stdio.",
-  "summary_zh": "通过 stdio 检查并做清洗核对本地 evalvcr 录像带。",
-  "description_en": "The CLI help starts this server with npx evalvcr mcp. It reads cassettes on the local machine. evalvcr run replays recorded agent runs and is a different command. Registry name io.github.evalvcr/evalvcr. JustMCP has not run this server.",
-  "description_zh": "CLI 帮助用 npx evalvcr mcp 启动这个服务器。它读取本机的录像带。evalvcr run 用来回放已录下的 Agent 运行，是另一条命令。注册名是 io.github.evalvcr/evalvcr。本目录没有运行过这个服务器。",
+  "summary_en": "Inspect, verify, and scrub-check local evalvcr cassettes over a read-only stdio MCP server.",
+  "summary_zh": "通过只读的 stdio MCP 服务器检查、核验并做清洗核对本地 evalvcr 录像带。",
+  "description_en": "The README starts the local MCP server with npx evalvcr mcp, optionally with --root to confine reads. The four tools are evalvcr_inspect_cassette, evalvcr_verify_cassette, evalvcr_scrub_check, and evalvcr_diff_reports. evalvcr run records and replays agent interactions and is a separate CLI command. Cassettes use the evalvcr.cassette.v1 schema. The README says secrets and PII are scrubbed before a cassette is written. Registry name io.github.evalvcr/evalvcr. JustMCP has not run this server.",
+  "description_zh": "README 用 npx evalvcr mcp 启动本地 MCP 服务器，可用 --root 限制读取范围。四个工具是 evalvcr_inspect_cassette、evalvcr_verify_cassette、evalvcr_scrub_check 和 evalvcr_diff_reports。evalvcr run 用来录制和回放 Agent 交互，是另一条命令。录像带使用 evalvcr.cassette.v1 格式。README 说写入录像带前会清洗密钥和个人信息。注册名是 io.github.evalvcr/evalvcr。本目录没有运行过这个服务器。",
   "categories": [
     "developer-tools"
   ],
   "tasks": [
     "inspect an eval cassette",
-    "scrub-check a cassette"
+    "scrub-check a cassette",
+    "diff eval reports"
   ],
   "transport": "stdio",
   "install": {
@@ -23,10 +24,71 @@
       "mcp"
     ]
   },
+  "tools": [
+    {
+      "name": "evalvcr_inspect_cassette",
+      "description": "Inspect a local evalvcr cassette confined to the configured root.",
+      "description_zh": "检查限制在配置根目录内的本地 evalvcr 录像带。"
+    },
+    {
+      "name": "evalvcr_verify_cassette",
+      "description": "Verify cassette schema, scrubbing state, and fingerprints without changing files.",
+      "description_zh": "在不改文件的情况下核验录像带格式、清洗状态和指纹。"
+    },
+    {
+      "name": "evalvcr_scrub_check",
+      "description": "Check whether a cassette still contains secrets or personal data the scrubber should have removed.",
+      "description_zh": "检查录像带里是否还留有清洗步骤应去掉的密钥或个人信息。"
+    },
+    {
+      "name": "evalvcr_diff_reports",
+      "description": "Diff two evaluation reports and report regressions.",
+      "description_zh": "对比两份评估报告并标出回退。"
+    }
+  ],
+  "example_prompts": [
+    "Inspect the cassette in this folder and tell me which MCP tools it recorded.",
+    "Verify this cassette and say whether the scrub check still finds a token.",
+    "Diff these two eval reports and list the regressions."
+  ],
+  "example_prompts_zh": [
+    "检查这个文件夹里的录像带，告诉我它录了哪些 MCP 工具。",
+    "核验这份录像带，并说明清洗检查是否还能找到令牌。",
+    "对比这两份评估报告，列出回退项。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The MCP server is read-only and confined to --root.",
+    "Recording and replay use the evalvcr CLI, not these four MCP tools."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "这个 MCP 服务器只读，并且限制在 --root 范围内。",
+    "录制和回放走 evalvcr 命令行，不走这四个 MCP 工具。"
+  ],
+  "faq": [
+    {
+      "q": "How does the MCP server start?",
+      "a": "npx evalvcr mcp. Pass --root to confine cassette reads to one directory.",
+      "q_zh": "MCP 服务器怎么启动？",
+      "a_zh": "npx evalvcr mcp。加上 --root 可以把录像带读取限制在一个目录里。"
+    },
+    {
+      "q": "Does the MCP server record new runs?",
+      "a": "No. The README says evalvcr mcp is a read-only local server. Recording uses evalvcr run.",
+      "q_zh": "MCP 服务器会录制新的运行吗？",
+      "a_zh": "不会。README 说 evalvcr mcp 是只读的本地服务器。录制用 evalvcr run。"
+    },
+    {
+      "q": "What does the scrub check look for?",
+      "a": "The README describes a scrubber that redacts tokens, keys, and personal data before a cassette is written. The MCP tool checks that result.",
+      "q_zh": "清洗检查看什么？",
+      "a_zh": "README 描述了写入录像带前会去掉令牌、密钥和个人信息的清洗步骤。这个 MCP 工具用来核对该结果。"
+    }
+  ],
   "registry_name": "io.github.evalvcr/evalvcr",
   "license": "MIT",
   "docs_url": "https://github.com/evalvcr/evalvcr",
-  "thin": true,
   "status": "active",
   "added": "2026-12-18"
 }
